@@ -20,6 +20,7 @@ import { calculatePostpartumAge } from '@/lib/utils';
 import { LotusIcon } from '@/components/shared/LotusIcon';
 import { ScrollReveal } from '@/components/shared/ScrollReveal';
 import { ModalPortal } from '@/components/shared/ModalPortal';
+import { FeatureTutorial } from '@/components/shared/FeatureTutorial';
 import {
   RecoveryHoverCard,
   type RecoveryHoverPayload,
@@ -144,7 +145,7 @@ export default function RecoveryPage() {
         </div>
 
         {/* 4-Stage Visual Timeline Stepper (Scrollable left-to-right on mobile) */}
-        <div className="pt-1 sm:pt-2">
+        <div id="tour-recovery-timeline" className="pt-1 sm:pt-2">
           <div className="flex sm:grid sm:grid-cols-4 gap-2 overflow-x-auto no-scrollbar scroll-smooth pb-1.5 -mx-1 px-1 sm:mx-0 sm:px-0 snap-x">
             {MATERNAL_RECOVERY_PHASES.map((p) => {
               const isCurrent = p.stageNumber === currentPhase.stageNumber;
@@ -184,7 +185,7 @@ export default function RecoveryPage() {
         </div>
 
         {/* Tab Switcher */}
-        <div className="flex items-center gap-1.5 sm:gap-2 bg-[#F3E7F2] p-1 sm:p-1.5 rounded-xl sm:rounded-2xl max-w-md pt-1.5 sm:pt-2">
+        <div id="tour-recovery-tabs" className="flex items-center gap-1.5 sm:gap-2 bg-[#F3E7F2] p-1 sm:p-1.5 rounded-xl sm:rounded-2xl max-w-md pt-1.5 sm:pt-2">
           <button
             onClick={() => {
               closeHoverCard();
@@ -259,6 +260,7 @@ export default function RecoveryPage() {
 
           {/* Gentle Postpartum Exercises */}
           <section
+            id="tour-recovery-movements"
             className="stagger-item bg-white rounded-2xl sm:rounded-[32px] p-4 sm:p-6 border border-[#EFE3EE] shadow-[0_8px_30px_rgba(140,80,120,0.05)] space-y-3.5 sm:space-y-4"
             style={{ '--stagger-index': 2 } as React.CSSProperties}
           >
@@ -571,6 +573,8 @@ export default function RecoveryPage() {
         onMouseLeave={scheduleHoverClose}
         onClose={closeHoverCard}
       />
+
+      <FeatureTutorial pageKey="recovery" />
     </div>
   );
 }

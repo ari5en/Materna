@@ -20,6 +20,7 @@ import type {
 } from '@/types/database';
 import { createClient, isSupabaseConfigured } from '@/lib/supabase/client';
 import { setClientCurrentDate } from '@/lib/utils';
+import type { TutorialPageKey } from '@/config/tutorials';
 
 export interface MaternaContextType {
   profile: Profile;
@@ -59,6 +60,12 @@ export interface MaternaContextType {
   discardBabySleep: () => Promise<void>;
   isAiChatOpen: boolean;
   setIsAiChatOpen: (open: boolean) => void;
+  tutorialReplayRequest: { pageKey: TutorialPageKey; nonce: number } | null;
+  requestTutorialReplay: (pageKey: TutorialPageKey) => void;
+  recordTutorialView: (pageKey: TutorialPageKey) => Promise<void>;
+  scheduleNextLoginTutorialReminder: () => Promise<void>;
+  clearNextLoginTutorialReminder: () => Promise<void>;
+  disableAllTutorials: () => Promise<void>;
   /** True once the initial session check + data load has finished. */
   isInitialized: boolean;
   userEmail: string | null;
@@ -185,6 +192,12 @@ const fallbackContextValue: MaternaContextType = {
   discardBabySleep: async () => {},
   isAiChatOpen: false,
   setIsAiChatOpen: () => {},
+  tutorialReplayRequest: null,
+  requestTutorialReplay: () => {},
+  recordTutorialView: async () => {},
+  scheduleNextLoginTutorialReminder: async () => {},
+  clearNextLoginTutorialReminder: async () => {},
+  disableAllTutorials: async () => {},
   isInitialized: false,
   userEmail: null,
   isAuthenticated: false,
@@ -203,6 +216,10 @@ export function MaternaProvider({ children }: { children: React.ReactNode }) {
   const [recoveryHistory, setRecoveryHistory] = useState<MaternalRecoveryLog[]>([]);
   const [growthMeasurements, setGrowthMeasurements] = useState<GrowthMeasurement[]>([]);
   const [isAiChatOpen, setIsAiChatOpen] = useState(false);
+  const [tutorialReplayRequest, setTutorialReplayRequest] = useState<{
+    pageKey: TutorialPageKey;
+    nonce: number;
+  } | null>(null);
   const [isInitialized, setIsInitialized] = useState(false);
   const [userEmail, setUserEmail] = useState<string | null>(null);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -226,10 +243,18 @@ export function MaternaProvider({ children }: { children: React.ReactNode }) {
   const clearSyncError = useCallback(() => setSyncError(null), []);
 
   const resetState = useCallback(() => {
+    const prevUid = userIdRef.current;
     userIdRef.current = null;
     try {
       sessionStorage.removeItem(SESSION_STORAGE_PROFILE_KEY);
       localStorage.removeItem(SESSION_STORAGE_PROFILE_KEY);
+      if (prevUid) {
+        sessionStorage.removeItem(`materna_login_session_recorded_${prevUid}`);
+        sessionStorage.removeItem(`materna_tutorial_month_return_${prevUid}`);
+        (['dashboard', 'recovery', 'mood', 'profile'] as const).forEach((k) => {
+          sessionStorage.removeItem(`materna_tutorial_done_session_${prevUid}_${k}`);
+        });
+      }
     } catch {}
     setProfile(emptyProfile());
     setBabyLogs([]);
@@ -319,8 +344,57 @@ export function MaternaProvider({ children }: { children: React.ReactNode }) {
         }
         if (loadedProfile) {
           setClientCurrentDate(new Date());
-          setProfile(loadedProfile);
-          saveCachedProfile(loadedProfile);
+
+          // Record distinct login sessions (once per sign-in, NOT on page refresh)
+          // and detect 1-month (30-day) inactivity returns for tutorial refreshers.
+          let mergedViews: Record<string, number | boolean | string> = {
+            ...(loadedProfile.tutorial_views ?? {}),
+          };
+          if (typeof window !== 'undefined') {
+            try {
+              const localRaw = localStorage.getItem(`materna_tutorial_views_${userId}`);
+              if (localRaw) {
+                const parsed = JSON.parse(localRaw) as Record<string, number | boolean | string>;
+                mergedViews = { ...parsed, ...mergedViews };
+              }
+              const sessionKey = `materna_login_session_recorded_${userId}`;
+              if (!sessionStorage.getItem(sessionKey)) {
+                sessionStorage.setItem(sessionKey, '1');
+                const prevLoginCount =
+                  typeof mergedViews._login_count === 'number' ? mergedViews._login_count : 0;
+                const prevLoginAt =
+                  typeof mergedViews._last_login_at === 'string' ? mergedViews._last_login_at : null;
+                const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000;
+                const returningAfterMonth =
+                  prevLoginAt !== null &&
+                  Date.now() - new Date(prevLoginAt).getTime() >= THIRTY_DAYS_MS;
+
+                if (returningAfterMonth) {
+                  sessionStorage.setItem(`materna_tutorial_month_return_${userId}`, '1');
+                }
+
+                mergedViews = {
+                  ...mergedViews,
+                  _login_count: prevLoginCount + 1,
+                  _last_login_at: new Date().toISOString(),
+                };
+                localStorage.setItem(`materna_tutorial_views_${userId}`, JSON.stringify(mergedViews));
+
+                // Persist login count & timestamp asynchronously (non-blocking)
+                void db
+                  .from('profiles')
+                  .update({ tutorial_views: mergedViews, updated_at: new Date().toISOString() })
+                  .eq('id', userId);
+              }
+            } catch {}
+          }
+
+          const enrichedProfile: Profile = {
+            ...loadedProfile,
+            tutorial_views: mergedViews,
+          };
+          setProfile(enrichedProfile);
+          saveCachedProfile(enrichedProfile);
         }
 
         setBabyLogs(babyRes.data ?? []);
@@ -856,6 +930,119 @@ export function MaternaProvider({ children }: { children: React.ReactNode }) {
     await updateProfile({ baby_sleeping_since: null });
   };
 
+  // ---------- Interactive Tutorials ----------
+
+  const requestTutorialReplay = useCallback((pageKey: TutorialPageKey) => {
+    setTutorialReplayRequest({ pageKey, nonce: Date.now() });
+  }, []);
+
+  const recordTutorialView = useCallback(async (pageKey: TutorialPageKey) => {
+    const uid = userIdRef.current;
+    const currentViews: Record<string, number | boolean | string> = {
+      ...(profileRef.current.tutorial_views ?? {}),
+    };
+    const prevCount = typeof currentViews[pageKey] === 'number' ? (currentViews[pageKey] as number) : 0;
+    const nextViews: Record<string, number | boolean | string> = {
+      ...currentViews,
+      [pageKey]: prevCount + 1,
+    };
+
+    // Optimistic state update + session lock (prevents repeating on refresh) + localStorage mirror
+    setProfile((prev) => ({ ...prev, tutorial_views: nextViews }));
+    if (uid && typeof window !== 'undefined') {
+      try {
+        sessionStorage.setItem(`materna_tutorial_done_session_${uid}_${pageKey}`, '1');
+        localStorage.setItem(`materna_tutorial_views_${uid}`, JSON.stringify(nextViews));
+      } catch {}
+    }
+
+    if (!supabase || !uid) return;
+    try {
+      const db = supabase as any;
+      const { error } = await db
+        .from('profiles')
+        .update({ tutorial_views: nextViews, updated_at: new Date().toISOString() })
+        .eq('id', uid);
+      if (error) {
+        console.warn('Could not persist tutorial_views to Supabase (run 05_tutorial_views.sql):', error.message);
+      }
+    } catch {
+      // Non-blocking: localStorage fallback preserves progress
+    }
+  }, [supabase]);
+
+  const scheduleNextLoginTutorialReminder = useCallback(async () => {
+    const uid = userIdRef.current;
+    const nextViews: Record<string, number | boolean | string> = {
+      ...(profileRef.current.tutorial_views ?? {}),
+      _remind_next_login: true,
+    };
+
+    setProfile((prev) => ({ ...prev, tutorial_views: nextViews }));
+    if (uid && typeof window !== 'undefined') {
+      try {
+        localStorage.setItem(`materna_tutorial_views_${uid}`, JSON.stringify(nextViews));
+      } catch {}
+    }
+
+    if (!supabase || !uid) return;
+    try {
+      const db = supabase as any;
+      await db
+        .from('profiles')
+        .update({ tutorial_views: nextViews, updated_at: new Date().toISOString() })
+        .eq('id', uid);
+    } catch {}
+  }, [supabase]);
+
+  const clearNextLoginTutorialReminder = useCallback(async () => {
+    const uid = userIdRef.current;
+    const nextViews: Record<string, number | boolean | string> = {
+      ...(profileRef.current.tutorial_views ?? {}),
+      _remind_next_login: false,
+    };
+
+    setProfile((prev) => ({ ...prev, tutorial_views: nextViews }));
+    if (uid && typeof window !== 'undefined') {
+      try {
+        localStorage.setItem(`materna_tutorial_views_${uid}`, JSON.stringify(nextViews));
+      } catch {}
+    }
+
+    if (!supabase || !uid) return;
+    try {
+      const db = supabase as any;
+      await db
+        .from('profiles')
+        .update({ tutorial_views: nextViews, updated_at: new Date().toISOString() })
+        .eq('id', uid);
+    } catch {}
+  }, [supabase]);
+
+  const disableAllTutorials = useCallback(async () => {
+    const uid = userIdRef.current;
+    setProfile((prev) => ({ ...prev, tutorials_disabled: true }));
+    if (uid && typeof window !== 'undefined') {
+      try {
+        localStorage.setItem(`materna_tutorials_disabled_${uid}`, 'true');
+      } catch {}
+    }
+
+    if (!supabase || !uid) return;
+    try {
+      const db = supabase as any;
+      const { error } = await db
+        .from('profiles')
+        .update({ tutorials_disabled: true, updated_at: new Date().toISOString() })
+        .eq('id', uid);
+      if (error) {
+        console.warn('Could not persist tutorials_disabled to Supabase (run 05_tutorial_views.sql):', error.message);
+      }
+    } catch {
+      // Non-blocking
+    }
+  }, [supabase]);
+
   // ---------- Auth ----------
 
   const signOut = async () => {
@@ -895,6 +1082,12 @@ export function MaternaProvider({ children }: { children: React.ReactNode }) {
         discardBabySleep,
         isAiChatOpen,
         setIsAiChatOpen,
+        tutorialReplayRequest,
+        requestTutorialReplay,
+        recordTutorialView,
+        scheduleNextLoginTutorialReminder,
+        clearNextLoginTutorialReminder,
+        disableAllTutorials,
         isInitialized,
         userEmail,
         isAuthenticated,

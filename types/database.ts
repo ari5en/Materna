@@ -12,6 +12,8 @@ export interface Profile {
   onboarded?: boolean;
   last_wake_at?: string | null;
   baby_sleeping_since?: string | null;
+  tutorial_views?: Record<string, number | boolean | string> | null;
+  tutorials_disabled?: boolean;
   created_at: string;
   updated_at?: string;
 }

@@ -14,10 +14,12 @@ import {
   Droplets,
   Baby,
   Check,
+  HelpCircle,
 } from 'lucide-react';
 import { useMaterna } from '@/lib/context/MaternaContext';
 import { calculatePostpartumAge, getMinutesSince, formatDuration, formatTimeAgo } from '@/lib/utils';
 import { predictNextNap } from '@/lib/napPredictor';
+import { getTutorialPageKeyForPath } from '@/config/tutorials';
 import { LotusIcon } from './LotusIcon';
 
 const FEED_INTERVAL_MINS = 180; // 3 hours standard newborn feed interval
@@ -31,8 +33,10 @@ export function Navbar() {
     moodLogs,
     lastWakeTimestamp,
     setIsAiChatOpen,
+    requestTutorialReplay,
   } = useMaterna();
   const pathname = usePathname();
+  const currentTutorialPage = getTutorialPageKeyForPath(pathname);
   const [showNotifications, setShowNotifications] = useState(false);
   const [clientNowMs, setClientNowMs] = useState<number | undefined>(undefined);
   const [notifPermission, setNotifPermission] = useState<'default' | 'granted' | 'denied' | 'unsupported'>('default');
@@ -228,8 +232,19 @@ export function Navbar() {
           })}
         </nav>
 
-        {/* Right Actions: Notifications */}
+        {/* Right Actions: Replay Tutorial + Notifications */}
         <div className="flex items-center gap-2 sm:gap-2.5">
+          {currentTutorialPage && (
+            <button
+              type="button"
+              onClick={() => requestTutorialReplay(currentTutorialPage)}
+              aria-label="Replay page tutorial"
+              title="Replay page tutorial"
+              className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white text-[#785A7C] hover:text-[#9E4875] flex items-center justify-center hover:bg-[#FAF4F9] hover:border-[#DEC5DB] transition-colors duration-200 shadow-2xs border border-[#EBE0EC] cursor-pointer"
+            >
+              <HelpCircle className="w-4 h-4" />
+            </button>
+          )}
           <button
             ref={notifButtonRef}
             type="button"
