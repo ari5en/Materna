@@ -299,6 +299,12 @@ export function BabyQuickLogSummary() {
           >
             + Wet Diaper
           </button>
+          <button
+            onClick={() => handleQuickLog('diaper', { type: 'dirty' }, 'Logged dirty diaper')}
+            className="px-2.5 sm:px-3 py-1 rounded-lg bg-white border border-[#E8DAE7] hover:bg-[#FAF0E9] text-[10px] sm:text-[11px] font-semibold text-[#56385B] transition-colors cursor-pointer"
+          >
+            + Dirty Diaper
+          </button>
         </div>
       </div>
 

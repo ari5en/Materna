@@ -18,7 +18,7 @@ export default function DashboardPage() {
       </ScrollReveal>
 
       {/* 2. Responsive Dashboard Grid (scroll-triggered div-by-div reveal) */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-stretch">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-start">
         {/* Left Column (7 cols) */}
         <div className="lg:col-span-7 space-y-4 sm:space-y-6">
           <ScrollReveal>
@@ -33,18 +33,13 @@ export default function DashboardPage() {
         </div>
 
         {/* Right Column (5 cols) */}
-        <div className="lg:col-span-5 relative">
-          <div className="flex flex-col gap-4 sm:gap-6 xl:absolute xl:inset-0">
-            <ScrollReveal delayMs={60}>
-              <MaternalMoodReflection />
-            </ScrollReveal>
-            <ScrollReveal
-              delayMs={100}
-              className="flex-1 min-h-0 flex flex-col [&>*]:flex-1 [&>*]:min-h-0"
-            >
-              <SerenityAudioPlayer />
-            </ScrollReveal>
-          </div>
+        <div className="lg:col-span-5 space-y-4 sm:space-y-6">
+          <ScrollReveal delayMs={60}>
+            <MaternalMoodReflection variant="quick" />
+          </ScrollReveal>
+          <ScrollReveal delayMs={100}>
+            <SerenityAudioPlayer />
+          </ScrollReveal>
         </div>
       </div>
     </div>

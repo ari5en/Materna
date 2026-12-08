@@ -179,19 +179,19 @@ export function SerenityAudioPlayer() {
   );
 
   return (
-    // Phones/tablets: stacked. Wide screens (xl+): player on the left, track list on the right.
-    <section className="bg-gradient-to-r from-[#92699B] via-[#7A5583] to-[#5D3D66] rounded-2xl sm:rounded-[32px] p-4 sm:p-5 text-white shadow-xl relative overflow-hidden flex flex-col xl:flex-row gap-4 xl:gap-5">
+    <section className="bg-gradient-to-br from-[#92699B] via-[#7A5583] to-[#5D3D66] rounded-2xl sm:rounded-[32px] p-4 sm:p-5 text-white shadow-xl relative overflow-hidden flex flex-col gap-3">
       {/* Background ambient lotus glow */}
       <div className="absolute -top-16 -right-16 w-60 h-60 rounded-full bg-[#C985AC]/35 blur-3xl pointer-events-none"></div>
 
-      {/* LEFT: now playing + controls */}
-      <div className="relative z-10 flex flex-col gap-3 xl:gap-2 xl:flex-1 xl:min-w-0 xl:min-h-0 xl:justify-between">
+      {/* TOP: now playing + controls */}
+      <div className="relative z-10 flex flex-col gap-3">
         {/* Top Header */}
         <div className="flex items-center justify-between">
           <span className="text-[10px] uppercase font-bold tracking-widest text-[#E6CDDF] bg-white/10 px-3 py-1 rounded-full border border-white/15">
             SERENITY RHYTHMS
           </span>
           <button
+            type="button"
             onClick={() => toggleFavoriteTrack(currentTrack.id)}
             aria-label="Favorite Track"
             className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors cursor-pointer"
@@ -201,31 +201,30 @@ export function SerenityAudioPlayer() {
         </div>
 
         {/* Centerpiece */}
-        <div className="flex flex-col items-center text-center gap-1 xl:flex-row xl:text-left xl:gap-3">
-          <div className="relative w-12 h-12 shrink-0 flex items-center justify-center">
+        <div className="flex items-center gap-3">
+          <div className="relative w-11 h-11 shrink-0 flex items-center justify-center">
             <div
               className={`absolute inset-0 bg-[#DE85B0]/30 rounded-full blur-xl ${
                 isPlaying ? 'animate-pulse scale-110' : ''
               } transition-transform`}
             ></div>
-            <div className="w-11 h-11 rounded-full bg-[#BA588B]/75 p-1.5 shadow-lg flex items-center justify-center border-2 border-white/40">
-              <LotusIcon className="w-6 h-6 brightness-0 invert drop-shadow-xs" />
+            <div className="w-10 h-10 rounded-full bg-[#BA588B]/75 p-1.5 shadow-lg flex items-center justify-center border-2 border-white/40">
+              <LotusIcon className="w-5.5 h-5.5 brightness-0 invert drop-shadow-xs" />
             </div>
           </div>
 
           <div className="min-w-0">
-            <h3 className="font-serif text-lg font-bold tracking-tight text-white leading-tight">
+            <h3 className="font-serif text-lg font-bold tracking-tight text-white leading-tight truncate">
               {currentTrack.title}
             </h3>
-            <p className="text-[11px] text-[#DCC7D9] font-medium leading-tight xl:truncate">
-              <span className="xl:hidden">Materna Maternal Sanctuary • </span>
+            <p className="text-xs text-[#DCC7D9] font-medium leading-tight mt-0.5 truncate">
               {currentTrack.category}
             </p>
           </div>
         </div>
 
         {/* Progress, Controls & Volume */}
-        <div className="space-y-1.5">
+        <div className="space-y-2.5">
           <div className="space-y-1">
             <div className="w-full bg-white/20 h-2 rounded-full overflow-hidden">
               <div
@@ -233,7 +232,7 @@ export function SerenityAudioPlayer() {
                 style={{ width: `${progressPct}%` }}
               ></div>
             </div>
-            <div className="flex justify-between text-[10px] text-[#D8BDD4] font-medium px-0.5">
+            <div className="flex justify-between text-[11px] text-[#D8BDD4] font-medium tabular-nums px-0.5">
               <span>{formatTime(currentTimeSec)}</span>
               <span>{currentTrack.duration} mins</span>
             </div>
@@ -272,7 +271,7 @@ export function SerenityAudioPlayer() {
             </button>
           </div>
 
-          <div className="flex items-center gap-2 px-1 pb-3">
+          <div className="flex items-center gap-2.5 px-0.5">
             <button
               type="button"
               onClick={() => setMuted((m) => !m)}
@@ -298,23 +297,23 @@ export function SerenityAudioPlayer() {
         </div>
       </div>
 
-      {/* RIGHT: list of music (scrolls inside the card on wide screens) */}
-      <div className="flex flex-col gap-3 relative z-10 border-t border-white/10 pt-4 xl:border-t-0 xl:pt-1 xl:border-l xl:pl-5 xl:w-[48%] xl:shrink-0 xl:min-h-0">
-        <div className="flex items-center justify-between pb-1 border-b border-white/15">
+      {/* BOTTOM: list of music */}
+      <div className="flex flex-col gap-2 relative z-10 border-t border-white/15 pt-3">
+        <div className="flex items-center justify-between">
           <h4 className="font-serif text-base font-bold text-white">List of music</h4>
-          <span className="text-[10px] font-bold text-[#E6CDDF] bg-white/10 px-2.5 py-0.5 rounded-full">
+          <span className="text-[10px] font-bold text-[#E6CDDF] bg-white/10 px-2.5 py-0.5 rounded-full whitespace-nowrap">
             {TRACKS.length} Tracks
           </span>
         </div>
 
-        <div className="space-y-1.5 xl:flex-1 xl:min-h-0 xl:overflow-y-auto">
+        <div className="space-y-1">
           {TRACKS.map((track) => {
             const isSelected = activeTrack === track.id;
             return (
               <div
                 key={track.id}
                 onClick={() => toggleTrackPlay(track.id)}
-                className={`flex items-center justify-between gap-2 p-2 rounded-2xl transition-all cursor-pointer ${
+                className={`flex items-center justify-between gap-2.5 px-2.5 py-1.5 rounded-2xl transition-all cursor-pointer ${
                   isSelected
                     ? 'bg-white/15 border border-white/20'
                     : 'border border-transparent hover:bg-white/10'
@@ -326,15 +325,15 @@ export function SerenityAudioPlayer() {
                   </div>
                   <div className="min-w-0">
                     <div className={`text-xs font-bold flex items-center gap-1.5 ${isSelected ? 'text-[#F6B89E]' : 'text-white'}`}>
-                      <span className="leading-tight">{track.title}</span>
+                      <span className="truncate">{track.title}</span>
                       {favoriteTracks.includes(track.id) && (
                         <Heart className="w-3 h-3 fill-[#E888B4] text-[#E888B4] shrink-0" />
                       )}
                     </div>
-                    <div className="text-[10px] text-[#D8BDD4] flex items-center gap-1">
+                    <div className="text-[10px] text-[#D8BDD4] flex items-center gap-1.5 tabular-nums">
                       <span className="shrink-0">{track.duration} mins</span>
-                      <span className="xl:hidden">•</span>
-                      <span className="truncate xl:hidden">{track.category}</span>
+                      <span>•</span>
+                      <span className="truncate">{track.category}</span>
                     </div>
                   </div>
                 </div>

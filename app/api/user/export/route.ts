@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { createServerSupabaseClient } from '@/lib/supabase/server';
 import { formatDuration } from '@/lib/utils';
+import { generateMaternaLogsPdf } from '@/lib/maternaPdfReport';
 
 function csvEscape(val: unknown): string {
   if (val === null || val === undefined) return '';
@@ -28,7 +29,8 @@ export async function GET(req: Request) {
     }
 
     const { searchParams } = new URL(req.url);
-    const format = searchParams.get('format') === 'csv' ? 'csv' : 'json';
+    const rawFormat = searchParams.get('format');
+    const format = rawFormat === 'pdf' ? 'pdf' : rawFormat === 'csv' ? 'csv' : 'json';
 
     const db = supabase as any;
     const [profileRes, babyRes, moodRes, recoveryRes, growthRes] = await Promise.all([
@@ -52,6 +54,27 @@ export async function GET(req: Request) {
     ]);
 
     const dateStamp = new Date().toISOString().split('T')[0];
+
+    if (format === 'pdf') {
+      const pdfBytes = generateMaternaLogsPdf({
+        exportedAt: new Date().toISOString(),
+        email: user.email ?? null,
+        profile: profileRes.data ?? null,
+        babyLogs: babyRes.data ?? [],
+        moodLogs: moodRes.data ?? [],
+        recoveryLogs: recoveryRes.data ?? [],
+        growthMeasurements: growthRes.data ?? [],
+      });
+
+      return new NextResponse(Buffer.from(pdfBytes), {
+        status: 200,
+        headers: {
+          'Content-Type': 'application/pdf',
+          'Content-Disposition': `attachment; filename="materna-care-report-${dateStamp}.pdf"`,
+          'Cache-Control': 'no-store, private',
+        },
+      });
+    }
 
     if (format === 'csv') {
       const rows: string[] = [
