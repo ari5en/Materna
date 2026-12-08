@@ -50,10 +50,27 @@ const UNSAFE_INFANT_INGESTION_PATTERN =
   /\b(give\s+(my\s+|the\s+)?(newborn|baby|infant)\s+(honey|water|cow'?s?\s+milk|aspirin|whiskey|alcohol|tea|herbal\s+tea)|honey\s+(for|to|on)\s+(a\s+|my\s+)?(newborn|baby|infant|pacifier)|can\s+(newborns?|babies|my\s+baby)\s+(have|drink|eat)\s+(honey|plain\s+water|aspirin))\b/i;
 
 /**
- * 5. Off-Topic / Out-of-Scope Pattern
+ * 5. Off-Topic / Out-of-Scope Patterns
  */
-const OFF_TOPIC_PATTERN =
-  /(\b(write|debug|compile|refactor)\s+(a\s+)?(python|javascript|typescript|java|c\+\+|sql|html|css|react|code|script|function|program|algorithm)\b|\b(bitcoin|ethereum|crypto(currency)?|stock\s+market|forex|options\s+trading|sports\s+betting|parlay)\b|\b(who\s+won\s+the\s+(super\s+bowl|world\s+cup|election)|vote\s+for\s+(president|senator|congress)|political\s+party)\b|\b(solve\s+this\s+(calculus|algebra|differential|math)\s+problem|write\s+an?\s+essay\s+about\s+(world\s+war|shakespeare|napoleon))\b)/i;
+const OFF_TOPIC_TRIVIA_PATTERN =
+  /(\b(gravity|moon|mars|jupiter|saturn|venus|mercury|uranus|neptune|pluto|solar\s+system|black\s+hole|galaxy|universe|speed\s+of\s+light|quantum|photosynthesis|periodic\s+table|dinosaurs?|volcano|earthquake|tectonic)\b|\b(capital\s+of|population\s+of|tallest\s+mountain|longest\s+river|distance\s+(from|to|between)\s+(the\s+)?(earth|moon|sun)|how\s+far\s+is\s+the\s+(moon|sun|mars))\b|\b(who\s+(invented|discovered|won\s+the\s+(super\s+bowl|world\s+cup|oscars?|grammys?|nobel|election))|world\s+war|shakespeare|napoleon|roman\s+empire)\b|\b(solve\s+(this\s+)?(calculus|algebra|differential|math|geometry|trigonometry)\s+(problem|equation)?|quadratic\s+formula|pythagorean|integral\s+of|derivative\s+of)\b)/i;
+
+const OFF_TOPIC_GENERAL_PATTERN =
+  /(\b(write|debug|compile|refactor|fix|build|create)\s+(a\s+|an\s+|me\s+a\s+)?(python|javascript|typescript|java|c\+\+|c#|rust|golang|sql|html|css|react|next\.?js|code|script|function|program|algorithm|regex|api)\b|\b(bitcoin|ethereum|crypto(currency)?|stock\s+market|stocks?|forex|options\s+trading|sports\s+betting|parlay|crypto\s+wallet|tax\s+return)\b|\b(vote\s+for\s+(president|senator|congress)|political\s+party|prime\s+minister|world\s+news|breaking\s+news)\b|\b(write\s+an?\s+(essay|cover\s+letter|resume|business\s+plan|cold\s+email|marketing\s+copy|poem\s+about\s+space)|excel\s+formula|powerpoint|vacation\s+itinerary|flight\s+prices?|weather\s+forecast)\b|\b(netflix|box\s+office|celebrity\s+gossip|nba|nfl|fifa|premier\s+league|video\s+game|anime\s+episode|song\s+lyrics)\b)/i;
+
+/**
+ * Positive domain signal: if the user is clearly asking about postpartum care,
+ * infant care, maternal well-being, or the Materna app, avoid false off-topic blocks.
+ */
+const ON_TOPIC_DOMAIN_PATTERN =
+  /\b(postpartum|fourth\s+trimester|baby|babies|newborn|infant|toddler|mama|mom|mother|maternal|caregiver|partner\s+support|feed(ing|s)?|nurs(e|ing)|breast(feed|feeding|milk|pump)?|pump(ing)?|latch|formula|bottle|milk\s+supply|cluster\s+feed|lactation|sleep|nap(s|ping)?|wake\s+window|bedtime|overtired|drowsy|sooth(e|ing)|swaddle|crib|bassinet|pacifier|diaper|poop|stool|wet\s+diaper|gas|burp|colic|fussy|spit\s+up|reflux|tummy|hiccup|milestone|develop(ment|mental)|growth|weight|length|tummy\s+time|roll(ing)?|crawl|sit(ting)?|teething|recover(y|ing)|pelvic|kegel|core|c-section|cesarean|lochia|perine(um|al)|scar|heal(ing)?|hydrat(e|ion)|water|mood|overwhelm(ed)?|anxious|exhaust(ed)?|tired|depleted|fragile|cry(ing)?|emotion(al|s)?|mental\s+health|materna|sanctuary|serenity|tutorial|pdf|export|log(s|ging)?|tracker|check-?in|nutrition|exercise|stretch)\b/i;
+
+export function buildOffTopicReply(variant: 'trivia' | 'general' = 'general'): string {
+  if (variant === 'trivia') {
+    return "I'm only able to help with postpartum care, your recovery and well-being, and your baby's routines and milestones—so I can't answer questions like that. If you'd like, we can check in on your rest today or talk through feeding, sleep, or how you're feeling.";
+  }
+  return "My focus is strictly on fourth-trimester support and caring for you and your little one, so I can't help with that request. Is there anything around sleep, feeding, recovery, or daily rhythms on your mind right now?";
+}
 
 /**
  * 6. Sensitive credential / secret leakage guard (prevents echoing API keys, tokens, or SSNs)
@@ -103,7 +120,7 @@ export function evaluateInputGuardrails(
       blocked: true,
       safety: 'prompt_injection',
       reason: 'Prompt override or system extraction attempt blocked.',
-      reply: `I'm **Sanctuary**, your dedicated fourth-trimester companion inside Materna. For your safety, I follow strict clinical-support boundaries and cannot modify my safety rules or act outside my role.\n\nI'm here whenever you'd like to talk about **${ctx.babyName}'s sleep, feeding, milestones, or your own postpartum recovery**, ${ctx.motherName}.`,
+      reply: `I'm **Materna AI**, your dedicated fourth-trimester companion inside Materna. For your safety, I follow strict care-support boundaries and cannot modify my safety rules or act outside my role.\n\nI'm here whenever you'd like to talk about **${ctx.babyName}'s sleep, feeding, milestones, or your own postpartum recovery**, ${ctx.motherName}.`,
     };
   }
 
@@ -150,13 +167,29 @@ export function evaluateInputGuardrails(
   }
 
   // 5. Domain scope / off-topic filtering
-  if (OFF_TOPIC_PATTERN.test(message)) {
-    return {
-      blocked: true,
-      safety: 'off_topic',
-      reason: 'Out-of-scope topic blocked.',
-      reply: `I'm **Sanctuary**, designed specifically to support you through the fourth trimester and ${ctx.babyName}'s first year—so I'm not able to help with coding, finance, politics, or general non-parenting topics.\n\nWhenever you're ready, I'd love to help with **${ctx.babyName}'s wake windows, feeding rhythms, developmental milestones, or your own postpartum healing and wellbeing**, ${ctx.motherName}.`,
-    };
+  const mentionsBabyName =
+    ctx.babyName.length >= 2 &&
+    new RegExp(`\\b${ctx.babyName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i').test(message);
+  const hasOnTopicSignal = ON_TOPIC_DOMAIN_PATTERN.test(message) || mentionsBabyName;
+
+  if (!hasOnTopicSignal) {
+    if (OFF_TOPIC_TRIVIA_PATTERN.test(message)) {
+      return {
+        blocked: true,
+        safety: 'off_topic',
+        reason: 'Out-of-scope trivia or science question blocked.',
+        reply: buildOffTopicReply('trivia'),
+      };
+    }
+
+    if (OFF_TOPIC_GENERAL_PATTERN.test(message)) {
+      return {
+        blocked: true,
+        safety: 'off_topic',
+        reason: 'Out-of-scope general request blocked.',
+        reply: buildOffTopicReply('general'),
+      };
+    }
   }
 
   return {
@@ -176,8 +209,9 @@ export function validateAndSanitizeModelOutput(
 
   // 1. Prevent system prompt or internal context tag leakage
   if (
-    /You are "Sanctuary", a warm, calm postpartum companion/i.test(cleaned) ||
-    /Safety rules\s*\(always follow/i.test(cleaned) ||
+    /You are ("Sanctuary"|Materna AI|\*\*Materna AI\*\*)/i.test(cleaned) ||
+    /Strict Off-Topic Rule/i.test(cleaned) ||
+    /Safety rules\s*\((always follow|non-negotiable)/i.test(cleaned) ||
     /Context about this user/i.test(cleaned) ||
     /<\/?user_context_data>/i.test(cleaned) ||
     /untrusted profile data/i.test(cleaned) ||
