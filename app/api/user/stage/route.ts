@@ -46,15 +46,21 @@ export async function POST(req: Request) {
     if (body.baby_birth_date !== undefined) {
       const d = body.baby_birth_date;
       const parsed = typeof d === 'string' && DATE_RE.test(d) ? new Date(`${d}T00:00:00Z`) : null;
-      const now = Date.now();
+      const nowDate = new Date();
+      const now = nowDate.getTime();
+      const oneYearAgoMs = Date.UTC(
+        nowDate.getUTCFullYear() - 1,
+        nowDate.getUTCMonth(),
+        nowDate.getUTCDate() - 1
+      );
       if (
         !parsed ||
         Number.isNaN(parsed.getTime()) ||
         parsed.getTime() > now + 24 * 3600 * 1000 ||
-        parsed.getTime() < now - 3 * 365 * 24 * 3600 * 1000
+        parsed.getTime() < oneYearAgoMs
       ) {
         return NextResponse.json(
-          { error: 'baby_birth_date must be a valid YYYY-MM-DD date within the last 3 years' },
+          { error: 'baby_birth_date must be a valid YYYY-MM-DD date within the last 1 year' },
           { status: 400 }
         );
       }

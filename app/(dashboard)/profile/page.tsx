@@ -16,7 +16,7 @@ import {
   X,
 } from 'lucide-react';
 import { useMaterna } from '@/lib/context/MaternaContext';
-import { calculatePostpartumAge } from '@/lib/utils';
+import { calculatePostpartumAge, getBabyBirthDateBounds, validateBabyBirthDate } from '@/lib/utils';
 import { BABY_52_WEEKS } from '@/lib/data/babyMilestones52';
 import {
   type UnitSystem,
@@ -42,6 +42,8 @@ export default function ProfilePage() {
   const [fullNameDraft, setFullNameDraft] = useState<string | null>(null);
   const [babyNameDraft, setBabyNameDraft] = useState<string | null>(null);
   const [birthDateDraft, setBirthDateDraft] = useState<string | null>(null);
+  const [birthDateError, setBirthDateError] = useState<string | null>(null);
+  const { minDate: minBirthDate, maxDate: maxBirthDate } = getBabyBirthDateBounds();
   const [isSaved, setIsSaved] = useState(false);
 
   // Birth-date change confirmation + updated growth measurement modal
@@ -92,6 +94,13 @@ export default function ProfilePage() {
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
 
+    const dateValidationError = validateBabyBirthDate(babyBirthDate);
+    if (dateValidationError) {
+      setBirthDateError(dateValidationError);
+      return;
+    }
+    setBirthDateError(null);
+
     // If baby's birth date changed, ask for confirmation and new weight/length first
     if (babyBirthDate && babyBirthDate !== savedBirthDate) {
       setMeasureError(null);
@@ -124,6 +133,11 @@ export default function ProfilePage() {
 
   const handleConfirmBirthDateAndMeasurements = async (e: React.FormEvent) => {
     e.preventDefault();
+    const dateValidationError = validateBabyBirthDate(babyBirthDate);
+    if (dateValidationError) {
+      setMeasureError(dateValidationError);
+      return;
+    }
     const parsedWeight = parseFloat(newWeightInput);
     const parsedLength = parseFloat(newLengthInput);
 
@@ -314,10 +328,20 @@ export default function ProfilePage() {
                 <input
                   type="date"
                   value={babyBirthDate}
-                  onChange={(e) => setBirthDateDraft(e.target.value)}
+                  min={minBirthDate}
+                  max={maxBirthDate}
+                  onChange={(e) => {
+                    setBirthDateDraft(e.target.value);
+                    if (birthDateError) setBirthDateError(null);
+                  }}
                   className="w-full px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-xl sm:rounded-2xl bg-[#FAF5FA] border border-[#ECE0EB] text-xs text-[#2A162B] font-medium focus:outline-hidden focus:ring-1 focus:ring-[#9E4875]"
                   required
                 />
+                {birthDateError && (
+                  <p role="alert" className="text-[11px] font-semibold text-[#9E2B4B] bg-[#FFF2F5] border border-[#FAD4DE] px-3 py-2 rounded-xl mt-1.5">
+                    {birthDateError}
+                  </p>
+                )}
                 <p className="text-[9px] sm:text-[10px] text-[#8C728C] mt-1">
                   Used to calculate wake windows, growth percentiles, and pelvic floor checkpoints.
                 </p>

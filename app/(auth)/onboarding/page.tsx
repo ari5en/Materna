@@ -6,7 +6,7 @@ import { ArrowRight, Sparkles } from 'lucide-react';
 import { useMaterna } from '@/lib/context/MaternaContext';
 import { LotusIcon } from '@/components/shared/LotusIcon';
 import { SanctuaryLoader } from '@/components/shared/SanctuaryLoader';
-import { calculatePostpartumAge } from '@/lib/utils';
+import { calculatePostpartumAge, getBabyBirthDateBounds, validateBabyBirthDate } from '@/lib/utils';
 import {
   type UnitSystem,
   weightFromLbs,
@@ -87,7 +87,7 @@ function OnboardingForm({
   const [fullName, setFullName] = useState(initialFullName);
   const [babyName, setBabyName] = useState(initialBabyName);
   const [birthDate, setBirthDate] = useState(initialBirthDate);
-  const [todayStr, setTodayStr] = useState('');
+  const { minDate: minBirthDate, maxDate: todayStr } = getBabyBirthDateBounds();
   const [unit, setUnit] = useState<UnitSystem>('metric');
   const [babyWeight, setBabyWeight] = useState(() =>
     initialWeightLbs != null ? String(weightFromLbs(initialWeightLbs, 'metric')) : ''
@@ -97,16 +97,6 @@ function OnboardingForm({
   );
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
-
-  useEffect(() => {
-    const d = new Date();
-    const t = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-    setTodayStr(t);
-    // Preserve existing birth date if available; never overwrite with today's date
-    if (initialBirthDate) {
-      setBirthDate(initialBirthDate);
-    }
-  }, [initialBirthDate]);
 
   const handleUnitChange = (next: UnitSystem) => {
     if (next === unit) return;
@@ -130,8 +120,9 @@ function OnboardingForm({
       setErrorMsg('Please enter your name and your baby’s name.');
       return;
     }
-    if (!birthDate || birthDate > todayStr) {
-      setErrorMsg('Please choose your baby’s birth date (it can’t be in the future).');
+    const birthDateError = validateBabyBirthDate(birthDate);
+    if (birthDateError) {
+      setErrorMsg(birthDateError);
       return;
     }
     setErrorMsg(null);
@@ -279,8 +270,12 @@ function OnboardingForm({
                 <input
                   type="date"
                   value={birthDate}
+                  min={minBirthDate}
                   max={todayStr}
-                  onChange={(e) => setBirthDate(e.target.value)}
+                  onChange={(e) => {
+                    setBirthDate(e.target.value);
+                    if (errorMsg) setErrorMsg(null);
+                  }}
                   className="w-full px-4 py-3 rounded-2xl bg-[#FAF5FA] border border-[#ECE0EB] text-xs text-[#2A162B] font-medium focus:outline-hidden focus:ring-1 focus:ring-[#9E4875]"
                 />
                 <p className="text-[10px] text-[#8C728C] mt-1">

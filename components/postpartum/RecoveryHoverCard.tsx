@@ -1,13 +1,9 @@
 'use client';
 
 import React from 'react';
-import { Clock, Utensils, Sparkles, HeartPulse, ShieldCheck, X } from 'lucide-react';
+import { Clock, Utensils, Sparkles, HeartPulse, X } from 'lucide-react';
 import { ModalPortal } from '@/components/shared/ModalPortal';
-import {
-  getMealWhoStandardNote,
-  type MovementGuide,
-  type MealRecipe,
-} from '@/lib/data/recoveryGuides';
+import type { MovementGuide, MealRecipe } from '@/lib/data/recoveryGuides';
 
 export type RecoveryHoverPayload =
   | {
@@ -154,14 +150,6 @@ export function RecoveryHoverCard({
                 <strong className="text-[#2A162B]">Form Cue:</strong> {payload.guide.tip}
               </span>
             </div>
-
-            <div className="rounded-2xl bg-[#F3F9F5] border border-[#D4EAD9] p-2.5 space-y-1 text-[10px] text-[#28593A] leading-relaxed">
-              <div className="font-bold flex items-center gap-1.5 text-[#1F4B2F]">
-                <ShieldCheck className="w-3.5 h-3.5 text-[#2E7D4A] shrink-0" />
-                <span>{payload.guide.whoAlignment}</span>
-              </div>
-              <p className="text-[#356647]">{payload.guide.safetyNote}</p>
-            </div>
           </div>
         </>
       ) : (
@@ -229,11 +217,6 @@ export function RecoveryHoverCard({
                   </li>
                 ))}
               </ol>
-            </div>
-
-            <div className="rounded-2xl bg-[#F3F9F5] border border-[#D4EAD9] p-2.5 flex items-start gap-2 text-[10px] text-[#28593A] leading-relaxed">
-              <ShieldCheck className="w-3.5 h-3.5 text-[#2E7D4A] shrink-0 mt-0.5" />
-              <span>{payload.recipe.whoAlignment ?? getMealWhoStandardNote(payload.title)}</span>
             </div>
           </div>
         </>

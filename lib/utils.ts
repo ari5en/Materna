@@ -166,6 +166,36 @@ function toLocalDateStr(d: Date): string {
   return `${yyyy}-${mm}-${dd}`;
 }
 
+export function getBabyBirthDateBounds(refDate?: Date | null): {
+  minDate: string;
+  maxDate: string;
+} {
+  const anchor = refDate || clientCurrentDate || STATIC_STABLE_ANCHOR;
+  const today = new Date(anchor.getFullYear(), anchor.getMonth(), anchor.getDate());
+  const oneYearAgo = new Date(today.getFullYear() - 1, today.getMonth(), today.getDate());
+  return {
+    minDate: toLocalDateStr(oneYearAgo),
+    maxDate: toLocalDateStr(today),
+  };
+}
+
+export function validateBabyBirthDate(
+  birthDate: string | null | undefined,
+  refDate?: Date | null
+): string | null {
+  if (!birthDate || !/^\d{4}-\d{2}-\d{2}$/.test(birthDate)) {
+    return 'Please choose your baby’s birth date.';
+  }
+  const { minDate, maxDate } = getBabyBirthDateBounds(refDate ?? new Date());
+  if (birthDate > maxDate) {
+    return 'Baby’s birth date can’t be in the future.';
+  }
+  if (birthDate < minDate) {
+    return 'Materna supports babies up to 1 year old. Please enter a birth date within the last 12 months.';
+  }
+  return null;
+}
+
 /**
  * Computes the Recency-Weighted Weekly Momentum Index using an Exponential Moving Average (EMA).
  * - Resets every Monday at 12:00:00 AM local time.
