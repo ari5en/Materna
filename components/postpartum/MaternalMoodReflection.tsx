@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import Link from 'next/link';
 import {
   Check,
   TrendingUp,
@@ -31,7 +32,11 @@ interface MoodOption {
   colorText: string;
 }
 
-export function MaternalMoodReflection() {
+interface MaternalMoodReflectionProps {
+  variant?: 'full' | 'quick';
+}
+
+export function MaternalMoodReflection({ variant = 'full' }: MaternalMoodReflectionProps) {
   const { moodLogs, addMoodLog, updateMoodLog, deleteMoodLog } = useMaterna();
   const [selectedScore, setSelectedScore] = useState<number>(4); // Default: Grounded
   const [selectedTags, setSelectedTags] = useState<string[]>([
@@ -142,8 +147,12 @@ export function MaternalMoodReflection() {
 
   const handleSaveReflection = async () => {
     const savedOption = moodOptions.find((m) => m.score === selectedScore) || moodOptions[3];
-    await addMoodLog(selectedScore, selectedTags, noteText.trim() || undefined);
-    setNoteText('');
+    const tagsToSave = variant === 'quick' ? [] : selectedTags;
+    const noteToSave = variant === 'quick' ? undefined : noteText.trim() || undefined;
+    await addMoodLog(selectedScore, tagsToSave, noteToSave);
+    if (variant === 'full') {
+      setNoteText('');
+    }
     setIsSaved(true);
     triggerToast(`Mood check-in saved (${savedOption.label})`);
     setTimeout(() => setIsSaved(false), 3000);
@@ -243,7 +252,76 @@ export function MaternalMoodReflection() {
         </div>
       </section>
 
-      {/* 2. Mood Statistic Donut Card */}
+      {/* 2. Quick Mood Log Card (Dashboard) vs Full Mood Statistic Card (/mood) */}
+      {variant === 'quick' ? (
+        <section className="hover-lift bg-white rounded-2xl sm:rounded-[32px] p-4 sm:p-6 border border-[#EFE3EE] shadow-[0_8px_30px_rgba(140,80,120,0.05)] space-y-3.5 sm:space-y-4">
+          <div className="flex items-center justify-between gap-2">
+            <div>
+              <h2 className="font-serif text-lg sm:text-xl font-bold text-[#2A162B]">Quick Mood Log</h2>
+              <p className="text-[11px] sm:text-xs text-[#8E738E]">Tap how you&apos;re feeling right now</p>
+            </div>
+            <span className="text-[11px] sm:text-xs font-bold text-[#9E4875] shrink-0">
+              {currentOption.descriptor}
+            </span>
+          </div>
+
+          <div className="grid grid-cols-5 gap-1 sm:gap-1.5 bg-[#F9F4F9] p-1 sm:p-2 rounded-xl sm:rounded-2xl border border-[#EDE0EC] overflow-hidden">
+            {moodOptions.map((option) => {
+              const isSelected = selectedScore === option.score;
+              return (
+                <button
+                  key={option.score}
+                  type="button"
+                  onClick={() => setSelectedScore(option.score)}
+                  className={`min-w-0 flex flex-col items-center py-2 sm:py-2.5 px-0.5 sm:px-1 rounded-lg sm:rounded-xl transition-all cursor-pointer ${
+                    isSelected
+                      ? `${option.colorBg} ${option.colorText} shadow-md sm:scale-105 font-bold`
+                      : 'hover:bg-white text-[#836985]'
+                  }`}
+                >
+                  <span className="flex items-center justify-center h-5 select-none">
+                    {option.score === 1 && <CloudRain className="w-4 h-4 sm:w-4.5 sm:h-4.5" />}
+                    {option.score === 2 && <Feather className="w-4 h-4 sm:w-4.5 sm:h-4.5" />}
+                    {option.score === 3 && <Waves className="w-4 h-4 sm:w-4.5 sm:h-4.5" />}
+                    {option.score === 4 && <Sprout className="w-4 h-4 sm:w-4.5 sm:h-4.5" />}
+                    {option.score === 5 && <Sparkles className="w-4 h-4 sm:w-4.5 sm:h-4.5" />}
+                  </span>
+                  <span className="text-[9px] sm:text-[10px] mt-0.5 sm:mt-1 leading-tight truncate max-w-full">
+                    {option.label}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="space-y-2 pt-0.5">
+            <button
+              type="button"
+              onClick={handleSaveReflection}
+              disabled={isSaved}
+              className="w-full py-2.5 sm:py-3 rounded-full bg-[#69486F] hover:bg-[#57395D] text-white text-xs font-bold transition-all shadow-md flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-80"
+            >
+              {isSaved ? (
+                <>
+                  <Check className="w-3.5 h-3.5 text-[#FADCE8]" />
+                  <span>Mood Logged &amp; Synced</span>
+                </>
+              ) : (
+                <span>Save Mood Check-In</span>
+              )}
+            </button>
+
+            <Link
+              href="/mood"
+              className="w-full py-2.5 rounded-full bg-[#FAF4F9] hover:bg-[#F3E7F2] border border-[#EBDCE9] text-[#69486F] hover:text-[#2A162B] text-xs font-bold transition-colors flex items-center justify-center gap-1.5"
+            >
+              <span>Open Full Mood Log &amp; Trends</span>
+              <ChevronRight className="w-3.5 h-3.5 text-[#9E4875]" />
+            </Link>
+          </div>
+        </section>
+      ) : (
+      /* Full Mood Statistic Donut Card */
       <section className="hover-lift bg-white rounded-2xl sm:rounded-[32px] p-4 sm:p-6 border border-[#EFE3EE] shadow-[0_8px_30px_rgba(140,80,120,0.05)] space-y-4 sm:space-y-5">
         <div className="flex items-center justify-between">
           <div>
@@ -622,6 +700,7 @@ export function MaternalMoodReflection() {
         </ModalPortal>
       )}
       </section>
+      )}
 
       {/* Toast Confirmation Banner */}
       {toastMessage && (

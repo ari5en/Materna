@@ -10,6 +10,7 @@ import {
   LogOut,
   Sparkles,
   Download,
+  FileText,
   Calendar,
   Scale,
   Ruler,
@@ -36,14 +37,16 @@ import { ModalPortal } from '@/components/shared/ModalPortal';
 
 export default function ProfilePage() {
   const router = useRouter();
-  const { profile, updateProfile, addGrowthMeasurement, userEmail, isAuthenticated, signOut } = useMaterna();
+  const { profile, isInitialized, updateProfile, addGrowthMeasurement, userEmail, isAuthenticated, signOut } = useMaterna();
   const postData = calculatePostpartumAge(profile.baby_birth_date);
 
   const [fullNameDraft, setFullNameDraft] = useState<string | null>(null);
   const [babyNameDraft, setBabyNameDraft] = useState<string | null>(null);
   const [birthDateDraft, setBirthDateDraft] = useState<string | null>(null);
   const [birthDateError, setBirthDateError] = useState<string | null>(null);
-  const { minDate: minBirthDate, maxDate: maxBirthDate } = getBabyBirthDateBounds();
+  const { minDate: minBirthDate, maxDate: maxBirthDate } = isInitialized
+    ? getBabyBirthDateBounds()
+    : { minDate: undefined, maxDate: undefined };
   const [isSaved, setIsSaved] = useState(false);
 
   // Birth-date change confirmation + updated growth measurement modal
@@ -257,26 +260,29 @@ export default function ProfilePage() {
             </div>
           </section>
 
-          {/* Account Navigation / Switch User */}
+          {/* Account Actions: Onboarding & Sign Out */}
           <section
-            className="stagger-item bg-white rounded-xl sm:rounded-[28px] p-3 sm:p-4 border border-[#EFE3EE] shadow-xs flex items-center justify-between"
+            className="stagger-item bg-white rounded-2xl sm:rounded-[32px] p-4 sm:p-6 border border-[#EFE3EE] shadow-[0_8px_30px_rgba(140,80,120,0.05)] space-y-2.5"
             style={{ '--stagger-index': 2 } as React.CSSProperties}
           >
+            <h2 className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[#8F7292] px-1">
+              Account Controls
+            </h2>
             <button
               type="button"
               onClick={handleRerunOnboarding}
-              className="text-[11px] sm:text-xs font-semibold text-[#845E87] hover:text-[#543657] flex items-center gap-1.5 cursor-pointer"
+              className="w-full py-2.5 sm:py-3 px-4 rounded-xl sm:rounded-2xl bg-[#FAF4F9] hover:bg-[#F3E7F2] border border-[#EBDDE9] text-[#553658] font-bold text-xs flex items-center justify-center gap-2 transition-colors cursor-pointer"
             >
-              <Sparkles className="w-3.5 h-3.5" />
+              <Sparkles className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#9E4875]" />
               <span>Re-run Onboarding Setup</span>
             </button>
             <button
               type="button"
               onClick={handleSignOut}
-              className="text-[11px] sm:text-xs font-semibold text-[#A8486E] hover:text-[#7A2C4D] flex items-center gap-1.5 cursor-pointer"
+              className="w-full py-3 sm:py-3.5 px-4 rounded-xl sm:rounded-2xl bg-[#FFF0F4] hover:bg-[#FDE0E8] border border-[#F4C2D0] text-[#9E2B4B] font-bold text-xs flex items-center justify-center gap-2 transition-colors shadow-2xs cursor-pointer"
             >
-              <LogOut className="w-3.5 h-3.5" />
-              <span>{isAuthenticated ? 'Sign Out' : 'Switch Account'}</span>
+              <LogOut className="w-4 h-4 shrink-0" />
+              <span>{isAuthenticated ? 'Sign Out of Materna' : 'Switch Account'}</span>
             </button>
           </section>
         </div>
@@ -383,12 +389,12 @@ export default function ProfilePage() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3 pt-0.5 sm:pt-1">
               <a
-                href="/api/user/export?format=csv"
+                href="/api/user/export?format=pdf"
                 download
-                className="py-2.5 sm:py-3 px-3.5 sm:px-4 rounded-xl sm:rounded-2xl bg-[#FAF4F9] hover:bg-[#F3E7F2] border border-[#EBDDE9] text-[#553658] font-bold text-xs flex items-center justify-center gap-2 transition-colors"
+                className="py-2.5 sm:py-3 px-3.5 sm:px-4 rounded-xl sm:rounded-2xl bg-[#9E4875] hover:bg-[#893861] text-white font-bold text-xs flex items-center justify-center gap-2 transition-colors shadow-xs"
               >
-                <Download className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#9E4875]" />
-                <span>Export Logs (.CSV)</span>
+                <FileText className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#FADCE8]" />
+                <span>Export Logs (.PDF)</span>
               </a>
               <a
                 href="/api/user/export?format=json"

@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import confetti from 'canvas-confetti';
-import { Baby, CheckCircle2, Edit3, Check, History, Trash2, ChevronRight, X } from 'lucide-react';
+import { Baby, CheckCircle2, Edit3, Check, History, Trash2, ChevronRight, ChevronDown, ChevronUp, X } from 'lucide-react';
 import { useMaterna } from '@/lib/context/MaternaContext';
 import { calculatePostpartumAge } from '@/lib/utils';
 import { BABY_52_WEEKS } from '@/lib/data/babyMilestones52';
@@ -93,6 +93,7 @@ export function NewbornGrowthMilestones() {
   const [isEditingStats, setIsEditingStats] = useState(false);
   const [isWeeklyFridayPrompt, setIsWeeklyFridayPrompt] = useState(false);
   const [showHistory, setShowHistory] = useState(false);
+  const [showAllMilestones, setShowAllMilestones] = useState(false);
   const [pendingDeleteGrowth, setPendingDeleteGrowth] = useState<{ id: string; label: string } | null>(null);
   const [weightInput, setWeightInput] = useState(String(displayWeight));
   const [lengthInput, setLengthInput] = useState(String(displayLength));
@@ -181,10 +182,22 @@ export function NewbornGrowthMilestones() {
   const monthWeeks = BABY_52_WEEKS.filter((w) => w.month === currentMonth);
   const milestones = monthWeeks.map((w) => ({
     id: `w-${w.week}`,
+    week: w.week,
     title: w.title,
     timing: `Week ${w.week} • ${w.category}`,
     desc: w.summary,
   }));
+
+  const primaryMilestone =
+    milestones.find((m) => m.week === currentWeek) || milestones[0];
+  const otherMilestones = primaryMilestone
+    ? milestones.filter((m) => m.id !== primaryMilestone.id)
+    : [];
+  const visibleMilestones = showAllMilestones
+    ? milestones
+    : primaryMilestone
+    ? [primaryMilestone]
+    : [];
 
   const handleToggleMilestone = async (id: string, currentlyDone: boolean) => {
     await toggleMilestone(id);
@@ -582,9 +595,9 @@ export function NewbornGrowthMilestones() {
       </ModalPortal>
     )}
 
-      {/* Checklist items */}
+      {/* Checklist items (show active week's milestone first; collapse the rest) */}
       <div className="space-y-2">
-        {milestones.map((item) => {
+        {visibleMilestones.map((item) => {
           const isDone = completedMilestones.includes(item.id);
           return (
             <div
@@ -625,6 +638,27 @@ export function NewbornGrowthMilestones() {
             </div>
           );
         })}
+
+        {otherMilestones.length > 0 && (
+          <button
+            type="button"
+            onClick={() => setShowAllMilestones((prev) => !prev)}
+            aria-expanded={showAllMilestones}
+            className="w-full py-2 px-3 rounded-xl bg-[#FAF4F9] hover:bg-[#F3E7F2] border border-[#EFE2EE] text-[11px] font-bold text-[#7B5D7E] hover:text-[#2A162B] flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+          >
+            {showAllMilestones ? (
+              <>
+                <ChevronUp className="w-3.5 h-3.5 text-[#9E4875]" />
+                <span>Hide other milestones</span>
+              </>
+            ) : (
+              <>
+                <ChevronDown className="w-3.5 h-3.5 text-[#9E4875]" />
+                <span>View {otherMilestones.length} more milestones</span>
+              </>
+            )}
+          </button>
+        )}
       </div>
 
       {/* Confirm Delete Growth Measurement Modal */}
