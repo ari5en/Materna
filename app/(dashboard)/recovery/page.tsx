@@ -13,6 +13,7 @@ import {
   ChevronRight,
   X,
   Compass,
+  BookOpen,
 } from 'lucide-react';
 import { useMaterna } from '@/lib/context/MaternaContext';
 import { calculatePostpartumAge } from '@/lib/utils';
@@ -20,10 +21,15 @@ import { LotusIcon } from '@/components/shared/LotusIcon';
 import { ScrollReveal } from '@/components/shared/ScrollReveal';
 import { ModalPortal } from '@/components/shared/ModalPortal';
 import {
+  RecoveryHoverCard,
+  type RecoveryHoverPayload,
+} from '@/components/postpartum/RecoveryHoverCard';
+import {
   getMaternalRecoveryPhase,
   getDailyPostpartumNutrition,
   MATERNAL_RECOVERY_PHASES,
 } from '@/lib/data/maternalRecovery52';
+import { MOVEMENT_GUIDES, MEAL_RECIPES } from '@/lib/data/recoveryGuides';
 
 export default function RecoveryPage() {
   const {
@@ -40,6 +46,51 @@ export default function RecoveryPage() {
   const [showRecoveryHistory, setShowRecoveryHistory] = useState(false);
   const [dayOfWeek, setDayOfWeek] = useState<number>(0);
   const activeStageRef = useRef<HTMLDivElement | null>(null);
+  const [hoverCard, setHoverCard] = useState<{
+    payload: RecoveryHoverPayload;
+    rect: DOMRect;
+    pinned: boolean;
+  } | null>(null);
+  const hoverCloseTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const clearHoverCloseTimer = () => {
+    if (hoverCloseTimerRef.current) {
+      clearTimeout(hoverCloseTimerRef.current);
+      hoverCloseTimerRef.current = null;
+    }
+  };
+
+  const openHoverCard = (
+    payload: RecoveryHoverPayload,
+    el: HTMLElement,
+    pinned = false
+  ) => {
+    clearHoverCloseTimer();
+    setHoverCard({ payload, rect: el.getBoundingClientRect(), pinned });
+  };
+
+  const scheduleHoverClose = () => {
+    clearHoverCloseTimer();
+    hoverCloseTimerRef.current = setTimeout(() => {
+      setHoverCard((prev) => (prev && !prev.pinned ? null : prev));
+    }, 140);
+  };
+
+  const closeHoverCard = () => {
+    clearHoverCloseTimer();
+    setHoverCard(null);
+  };
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setHoverCard((prev) => (prev && !prev.pinned ? null : prev));
+    };
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      if (hoverCloseTimerRef.current) clearTimeout(hoverCloseTimerRef.current);
+    };
+  }, []);
 
   useEffect(() => {
     setDayOfWeek(new Date().getDay());
@@ -135,7 +186,10 @@ export default function RecoveryPage() {
         {/* Tab Switcher */}
         <div className="flex items-center gap-1.5 sm:gap-2 bg-[#F3E7F2] p-1 sm:p-1.5 rounded-xl sm:rounded-2xl max-w-md pt-1.5 sm:pt-2">
           <button
-            onClick={() => setActiveTab('physical')}
+            onClick={() => {
+              closeHoverCard();
+              setActiveTab('physical');
+            }}
             className={`flex-1 py-1.5 sm:py-2 rounded-lg sm:rounded-xl text-[11px] sm:text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
               activeTab === 'physical'
                 ? 'bg-[#9E4875] text-white shadow-2xs'
@@ -146,7 +200,10 @@ export default function RecoveryPage() {
             <span>Physical &amp; Pelvic Floor</span>
           </button>
           <button
-            onClick={() => setActiveTab('nutrition')}
+            onClick={() => {
+              closeHoverCard();
+              setActiveTab('nutrition');
+            }}
             className={`flex-1 py-1.5 sm:py-2 rounded-lg sm:rounded-xl text-[11px] sm:text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
               activeTab === 'nutrition'
                 ? 'bg-[#9E4875] text-white shadow-2xs'
@@ -221,14 +278,29 @@ export default function RecoveryPage() {
             <div className="space-y-2 sm:space-y-3">
               {exercises.map((ex) => {
                 const isDone = completedExercises.includes(ex.id);
+                const guide = MOVEMENT_GUIDES[ex.id];
+                const movementPayload: RecoveryHoverPayload | null = guide
+                  ? {
+                      kind: 'movement',
+                      title: ex.name,
+                      subtitle: ex.benefit,
+                      duration: ex.duration,
+                      reps: ex.reps,
+                      guide,
+                    }
+                  : null;
                 return (
                   <div
                     key={ex.id}
                     onClick={() => toggleRecoveryExercise(ex.id)}
+                    onMouseEnter={(e) => {
+                      if (movementPayload) openHoverCard(movementPayload, e.currentTarget, false);
+                    }}
+                    onMouseLeave={scheduleHoverClose}
                     className={`p-3 sm:p-4 rounded-xl sm:rounded-2xl border transition-all cursor-pointer flex items-start gap-2.5 sm:gap-3.5 ${
                       isDone
                         ? 'bg-[#F9EFF6] border-[#EBD6E9]'
-                        : 'bg-[#FAF4F9] border-[#EFE3EE] hover:bg-[#F6ECF5]'
+                        : 'bg-[#FAF4F9] border-[#EFE3EE] hover:bg-[#F6ECF5] hover:border-[#E4CBE1]'
                     }`}
                   >
                     <div
@@ -248,7 +320,22 @@ export default function RecoveryPage() {
                         </span>
                       </div>
                       <p className="text-[10px] sm:text-[11px] text-[#7E6580] mt-0.5 sm:mt-1 leading-snug">{ex.benefit}</p>
-                      <div className="text-[9px] sm:text-[10px] text-[#9E4875] font-bold mt-1">{ex.reps}</div>
+                      <div className="flex items-center justify-between gap-2 mt-1">
+                        <div className="text-[9px] sm:text-[10px] text-[#9E4875] font-bold">{ex.reps}</div>
+                        {movementPayload && (
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              openHoverCard(movementPayload, e.currentTarget.closest('div[class*="rounded-"]') as HTMLElement || e.currentTarget, true);
+                            }}
+                            className="inline-flex items-center gap-1 text-[9px] sm:text-[10px] font-semibold text-[#8E6A90] hover:text-[#9E4875] transition-colors cursor-pointer"
+                          >
+                            <BookOpen className="w-3 h-3" />
+                            <span>How to do it</span>
+                          </button>
+                        )}
+                      </div>
                     </div>
                   </div>
                 );
@@ -405,16 +492,16 @@ export default function RecoveryPage() {
 
           {/* Right: Daily Rotating Simple Foods (ACOG, WHO, CDC, FDA & NIH guided) */}
           <div className="space-y-4 sm:space-y-6">
-            <div className="flex flex-wrap items-center justify-between gap-2 px-1">
-              <div>
+            <div className="flex items-center justify-between gap-2 px-1">
+              <div className="min-w-0">
                 <span className="text-[11px] sm:text-xs font-bold text-[#6E5070] block">
                   {dailyNutrition.dayName}&apos;s Simple Menu · Refreshes Daily
                 </span>
-                <span className="text-[10px] font-semibold text-[#8C728C]">
+                <span className="text-[10px] font-semibold text-[#8C728C] block">
                   {dailyNutrition.stageLabel}
                 </span>
               </div>
-              <span className="text-[9px] sm:text-[10px] font-semibold text-[#9E4875] bg-[#FAF4F9] border border-[#EFE2EE] px-2.5 py-0.5 rounded-full">
+              <span className="shrink-0 whitespace-nowrap text-[9px] sm:text-[10px] font-semibold text-[#9E4875] bg-[#FAF4F9] border border-[#EFE2EE] px-2 sm:px-2.5 py-0.5 rounded-full">
                 ACOG · WHO · CDC · NIH
               </span>
             </div>
@@ -429,23 +516,61 @@ export default function RecoveryPage() {
                   {group.category}
                 </h2>
                 <div className="space-y-2 sm:space-y-2.5">
-                  {group.foods.map((food, fIdx) => (
-                    <div key={fIdx} className="bg-[#FAF4F9] p-3 sm:p-3.5 rounded-xl sm:rounded-2xl border border-[#EFE3EE] space-y-0.5">
-                      <div className="text-[11px] sm:text-xs font-bold text-[#2A162B] flex items-center gap-1.5">
-                        <Sparkles className="w-3 h-3 text-[#B87A4C] shrink-0" />
-                        <span>{food.name}</span>
+                  {group.foods.map((food, fIdx) => {
+                    const recipe = MEAL_RECIPES[food.name];
+                    const mealPayload: RecoveryHoverPayload | null = recipe
+                      ? {
+                          kind: 'meal',
+                          title: food.name,
+                          note: food.note,
+                          source: food.source,
+                          recipe,
+                        }
+                      : null;
+                    return (
+                      <div
+                        key={fIdx}
+                        onMouseEnter={(e) => {
+                          if (mealPayload) openHoverCard(mealPayload, e.currentTarget, false);
+                        }}
+                        onMouseLeave={scheduleHoverClose}
+                        onClick={(e) => {
+                          if (mealPayload) openHoverCard(mealPayload, e.currentTarget, true);
+                        }}
+                        className="bg-[#FAF4F9] hover:bg-[#F6ECF5] hover:border-[#E4CBE1] p-3 sm:p-3.5 rounded-xl sm:rounded-2xl border border-[#EFE3EE] space-y-0.5 transition-all cursor-pointer"
+                      >
+                        <div className="text-[11px] sm:text-xs font-bold text-[#2A162B] flex items-center justify-between gap-2">
+                          <span className="flex items-center gap-1.5 min-w-0">
+                            <Sparkles className="w-3 h-3 text-[#B87A4C] shrink-0" />
+                            <span className="truncate">{food.name}</span>
+                          </span>
+                          {recipe && (
+                            <span className="text-[9px] font-semibold text-[#9E4875] bg-white px-2 py-0.5 rounded-full border border-[#EFE0ED] shrink-0">
+                              Recipe · {recipe.prepTime}
+                            </span>
+                          )}
+                        </div>
+                        <p className="text-[10px] sm:text-[11px] text-[#7C637E] leading-relaxed pl-4 sm:pl-4.5">
+                          {food.note}
+                        </p>
                       </div>
-                      <p className="text-[10px] sm:text-[11px] text-[#7C637E] leading-relaxed pl-4 sm:pl-4.5">
-                        {food.note}
-                      </p>
-                    </div>
-                  ))}
+                    );
+                  })}
                 </div>
               </section>
             ))}
           </div>
         </div>
       )}
+
+      <RecoveryHoverCard
+        payload={hoverCard?.payload ?? null}
+        anchorRect={hoverCard?.rect ?? null}
+        isPinned={hoverCard?.pinned ?? false}
+        onMouseEnter={clearHoverCloseTimer}
+        onMouseLeave={scheduleHoverClose}
+        onClose={closeHoverCard}
+      />
     </div>
   );
 }

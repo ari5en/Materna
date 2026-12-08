@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="640" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FDF7F9"/>
+      <stop offset="100%" stop-color="#F6E9F2"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <rect x="64" y="284" width="512" height="14" rx="7" fill="#E6D1E2"/>
+  <!-- Folded legs / hips back toward heels -->
+  <path d="M402 224 C432 230, 444 274, 412 280 L328 280 C316 280, 314 256, 332 252 L398 224 Z" fill="#9E4875"/>
+  <!-- Rounded torso draped forward -->
+  <path d="M248 256 C276 226, 356 212, 404 228 C388 258, 336 274, 258 274 Z" fill="#FBF5F2" stroke="#D9C3D5" stroke-width="1.5"/>
+  <!-- Resting forehead -->
+  <circle cx="242" cy="264" r="19" fill="#F2CFC2"/>
+  <path d="M234 246 C248 242, 260 250, 260 264 C252 256, 244 252, 234 246 Z" fill="#5D3A4E"/>
+  <!-- Arms extended forward & angled laterally -->
+  <path d="M268 258 L142 278" stroke="#F2CFC2" stroke-width="11" stroke-linecap="round"/>
+  <path d="M276 248 L158 264" stroke="#F2CFC2" stroke-width="10" stroke-linecap="round" opacity="0.85"/>
+  <!-- Side-waist stretch arc cue -->
+  <path d="M274 202 C318 184, 368 186, 408 206" stroke="#9E4875" stroke-width="2.5" stroke-dasharray="5 4" stroke-linecap="round"/>
+  <path d="M282 195 L272 203 L284 206" stroke="#9E4875" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="320" y="62" text-anchor="middle" font-family="Georgia, serif" font-size="18" font-weight="700" fill="#2A162B">Child’s Pose with Lateral Flank Stretch</text>
+  <text x="320" y="86" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#7D607E">Sink hips toward heels and walk both hands gently to one side</text>
+</svg>

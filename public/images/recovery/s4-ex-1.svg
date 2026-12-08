@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="640" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FDF7F9"/>
+      <stop offset="100%" stop-color="#F6E9F2"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <line x1="110" y1="304" x2="530" y2="304" stroke="#E5D0E1" stroke-width="3" stroke-linecap="round"/>
+  <!-- Walking legs -->
+  <path d="M312 214 L290 298" stroke="#8C3E68" stroke-width="17" stroke-linecap="round"/>
+  <path d="M328 214 L350 298" stroke="#B6648E" stroke-width="17" stroke-linecap="round"/>
+  <!-- Tall centered torso -->
+  <path d="M298 134 L342 134 L336 218 L304 218 Z" fill="#FBF5F2" stroke="#D9C3D5" stroke-width="1.5"/>
+  <!-- Head -->
+  <circle cx="320" cy="108" r="19" fill="#F2CFC2"/>
+  <path d="M302 104 C304 86, 336 86, 338 104 C328 96, 312 96, 302 104 Z" fill="#5D3A4E"/>
+  <!-- Free left arm -->
+  <path d="M300 144 L276 204" stroke="#F2CFC2" stroke-width="10" stroke-linecap="round"/>
+  <!-- Weighted right arm holding dumbbell/bag -->
+  <path d="M340 144 L356 214" stroke="#F2CFC2" stroke-width="10" stroke-linecap="round"/>
+  <rect x="342" y="216" width="32" height="14" rx="5" fill="#9E4875"/>
+  <rect x="336" y="212" width="9" height="22" rx="4" fill="#7A3257"/>
+  <rect x="371" y="212" width="9" height="22" rx="4" fill="#7A3257"/>
+  <!-- Level shoulders alignment guide -->
+  <line x1="258" y1="132" x2="382" y2="132" stroke="#9E4875" stroke-width="2" stroke-dasharray="5 4"/>
+  <text x="320" y="54" text-anchor="middle" font-family="Georgia, serif" font-size="18" font-weight="700" fill="#2A162B">Single-Arm Farmer’s Carry</text>
+  <text x="320" y="76" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#7D607E">Walk smoothly with shoulders level and core gently braced</text>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="640" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FDF7F9"/>
+      <stop offset="100%" stop-color="#F6E9F2"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <rect x="64" y="280" width="512" height="14" rx="7" fill="#E6D1E2"/>
+  <!-- Head resting on bottom arm -->
+  <path d="M134 268 L194 264" stroke="#F2CFC2" stroke-width="11" stroke-linecap="round"/>
+  <circle cx="174" cy="244" r="21" fill="#F2CFC2"/>
+  <path d="M156 238 C160 222, 184 220, 194 234 C182 230, 168 232, 156 238 Z" fill="#5D3A4E"/>
+  <!-- Torso side-lying -->
+  <path d="M196 246 L316 248 C326 248, 330 274, 316 276 L196 274 Z" fill="#FBF5F2" stroke="#D9C3D5" stroke-width="1.5"/>
+  <!-- Top hand on hip cue -->
+  <path d="M236 254 L288 242 L310 248" stroke="#F2CFC2" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Bottom bent leg -->
+  <path d="M318 268 L398 268 L448 274" stroke="#8C3E68" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Top lifted clamshell leg (ankles stay together) -->
+  <path d="M318 258 L392 198 L450 272" stroke="#B6648E" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="456" cy="274" rx="12" ry="6" fill="#F2CFC2"/>
+  <!-- Clamshell arc arrow -->
+  <path d="M412 248 C422 226, 418 206, 404 192" stroke="#9E4875" stroke-width="2.5" stroke-dasharray="4 4" stroke-linecap="round"/>
+  <path d="M402 202 L403 190 L414 195" stroke="#9E4875" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="320" y="62" text-anchor="middle" font-family="Georgia, serif" font-size="18" font-weight="700" fill="#2A162B">Side-Lying Clamshells</text>
+  <text x="320" y="86" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#7D607E">Keep hips stacked and ankles together as you lift your top knee</text>
+</svg>
