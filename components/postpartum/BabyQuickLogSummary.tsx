@@ -277,31 +277,31 @@ export function BabyQuickLogSummary() {
       {/* Quick 1-Tap Action Row */}
       <div
         style={{ '--reveal-order': 4 } as React.CSSProperties}
-        className="reveal-child bg-[#FAF4F9] rounded-xl sm:rounded-2xl p-2.5 sm:p-3 border border-[#EFE3EE] flex flex-wrap items-center justify-between gap-1.5 sm:gap-2 text-xs"
+        className="reveal-child bg-[#FAF4F9] rounded-xl sm:rounded-2xl p-2 sm:p-3 border border-[#EFE3EE] flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-2 text-xs"
       >
-        <span className="text-[10px] sm:text-[11px] font-semibold text-[#785E7B]">Quick 1-Tap:</span>
-        <div className="flex items-center gap-1.5 flex-wrap">
+        <span className="text-[10px] sm:text-[11px] font-semibold text-[#785E7B] shrink-0">Quick 1-Tap:</span>
+        <div className="flex items-center gap-1 sm:gap-1.5 w-full sm:w-auto flex-nowrap">
           <button
             onClick={() => handleQuickLog('feed', { side: 'left', duration_mins: 20 }, 'Logged left breast nursing (20m)')}
-            className="px-2.5 sm:px-3 py-1 rounded-lg bg-white border border-[#E8DAE7] hover:bg-[#F6ECF5] text-[10px] sm:text-[11px] font-semibold text-[#56385B] transition-colors cursor-pointer"
+            className="flex-1 sm:flex-none px-1.5 sm:px-2.5 py-1.5 sm:py-1 rounded-lg bg-white border border-[#E8DAE7] hover:bg-[#F6ECF5] text-[9.5px] sm:text-[11px] font-semibold text-[#56385B] transition-colors cursor-pointer whitespace-nowrap text-center"
           >
             + Nurse L
           </button>
           <button
             onClick={() => handleQuickLog('feed', { side: 'right', duration_mins: 20 }, 'Logged right breast nursing (20m)')}
-            className="px-2.5 sm:px-3 py-1 rounded-lg bg-white border border-[#E8DAE7] hover:bg-[#F6ECF5] text-[10px] sm:text-[11px] font-semibold text-[#56385B] transition-colors cursor-pointer"
+            className="flex-1 sm:flex-none px-1.5 sm:px-2.5 py-1.5 sm:py-1 rounded-lg bg-white border border-[#E8DAE7] hover:bg-[#F6ECF5] text-[9.5px] sm:text-[11px] font-semibold text-[#56385B] transition-colors cursor-pointer whitespace-nowrap text-center"
           >
             + Nurse R
           </button>
           <button
             onClick={() => handleQuickLog('diaper', { type: 'wet' }, 'Logged wet diaper')}
-            className="px-2.5 sm:px-3 py-1 rounded-lg bg-white border border-[#E8DAE7] hover:bg-[#FAF0E9] text-[10px] sm:text-[11px] font-semibold text-[#56385B] transition-colors cursor-pointer"
+            className="flex-1 sm:flex-none px-1.5 sm:px-2.5 py-1.5 sm:py-1 rounded-lg bg-white border border-[#E8DAE7] hover:bg-[#FAF0E9] text-[9.5px] sm:text-[11px] font-semibold text-[#56385B] transition-colors cursor-pointer whitespace-nowrap text-center"
           >
             + Wet Diaper
           </button>
           <button
             onClick={() => handleQuickLog('diaper', { type: 'dirty' }, 'Logged dirty diaper')}
-            className="px-2.5 sm:px-3 py-1 rounded-lg bg-white border border-[#E8DAE7] hover:bg-[#FAF0E9] text-[10px] sm:text-[11px] font-semibold text-[#56385B] transition-colors cursor-pointer"
+            className="flex-1 sm:flex-none px-1.5 sm:px-2.5 py-1.5 sm:py-1 rounded-lg bg-white border border-[#E8DAE7] hover:bg-[#FAF0E9] text-[9.5px] sm:text-[11px] font-semibold text-[#56385B] transition-colors cursor-pointer whitespace-nowrap text-center"
           >
             + Dirty Diaper
           </button>
