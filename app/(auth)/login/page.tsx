@@ -26,6 +26,17 @@ const GENERIC_RESET_SUCCESS =
 const SIGNUP_COOLDOWN_SECONDS = 60;
 const SIGNUP_RATE_LIMIT_MSG =
   'Too many verification requests. Please wait a few minutes before trying again or check your spam folder.';
+const ALREADY_HAS_ACCOUNT_MSG =
+  'You already have an account with this email. Please sign in instead.';
+
+function isExistingAccountError(
+  error: { code?: string; message?: string } | null | undefined
+): boolean {
+  if (!error) return false;
+  if (error.code === 'user_already_exists') return true;
+  const msg = (error.message || '').toLowerCase();
+  return msg.includes('already registered') || msg.includes('already exists');
+}
 
 function isSignupRateLimitError(
   error: { status?: number; code?: string; message?: string } | null | undefined
@@ -261,9 +272,19 @@ function LoginFormContent() {
             if (isSignupRateLimitError(error)) {
               setErrorMsg(SIGNUP_RATE_LIMIT_MSG);
               setSignupCooldown(SIGNUP_COOLDOWN_SECONDS);
+            } else if (isExistingAccountError(error)) {
+              setErrorMsg(ALREADY_HAS_ACCOUNT_MSG);
             } else {
               setErrorMsg(getSafeAuthError('signup', error));
             }
+            setIsLoading(false);
+            return;
+          }
+
+          // When email confirmation is enabled, Supabase returns a user with an empty
+          // identities array instead of an error if the email already has an account.
+          if (data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) {
+            setErrorMsg(ALREADY_HAS_ACCOUNT_MSG);
             setIsLoading(false);
             return;
           }
