@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="640" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FDF7F9"/>
+      <stop offset="100%" stop-color="#F6E9F2"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <rect x="64" y="286" width="512" height="14" rx="7" fill="#E6D1E2"/>
+  <!-- Supporting arm & knee -->
+  <path d="M268 198 L268 282" stroke="#F2CFC2" stroke-width="12" stroke-linecap="round"/>
+  <path d="M368 202 L368 282 L418 282" stroke="#8C3E68" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Neutral tabletop torso -->
+  <path d="M256 184 L374 184 C384 184, 386 210, 372 212 L256 210 Z" fill="#FBF5F2" stroke="#D9C3D5" stroke-width="1.5"/>
+  <!-- Head looking gently down -->
+  <circle cx="232" cy="186" r="20" fill="#F2CFC2"/>
+  <path d="M216 178 C222 164, 246 164, 250 180 C240 174, 228 174, 216 178 Z" fill="#5D3A4E"/>
+  <!-- Extended opposite arm forward -->
+  <path d="M266 194 L148 188" stroke="#F2CFC2" stroke-width="12" stroke-linecap="round"/>
+  <!-- Extended opposite leg straight back -->
+  <path d="M372 196 L508 192" stroke="#B6648E" stroke-width="17" stroke-linecap="round"/>
+  <ellipse cx="516" cy="192" rx="10" ry="6" fill="#F2CFC2"/>
+  <!-- Level spine alignment cue -->
+  <line x1="150" y1="154" x2="508" y2="154" stroke="#9E4875" stroke-width="2" stroke-dasharray="6 5"/>
+  <path d="M158 148 L148 154 L158 160" stroke="#9E4875" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M500 148 L510 154 L500 160" stroke="#9E4875" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="320" y="62" text-anchor="middle" font-family="Georgia, serif" font-size="18" font-weight="700" fill="#2A162B">Quadruped Bird-Dog Stability</text>
+  <text x="320" y="86" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#7D607E">Extend opposite arm and leg smoothly while keeping hips level</text>
+</svg>

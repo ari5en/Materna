@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="640" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FDF7F9"/>
+      <stop offset="100%" stop-color="#F6E9F2"/>
+    </linearGradient>
+    <linearGradient id="mat" x1="60" y1="286" x2="580" y2="286" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EAD6E6"/>
+      <stop offset="100%" stop-color="#DFC4DA"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <ellipse cx="320" cy="296" rx="260" ry="12" fill="#E8D7E5" opacity="0.55"/>
+  <rect x="64" y="280" width="512" height="14" rx="7" fill="url(#mat)"/>
+  <!-- Head & Pillow -->
+  <ellipse cx="144" cy="272" rx="34" ry="10" fill="#F3E5F0" stroke="#DFC8DB" stroke-width="1.5"/>
+  <circle cx="148" cy="250" r="21" fill="#F2CFC2"/>
+  <path d="M132 246 C128 232, 146 226, 160 234 C150 234, 140 238, 134 248 Z" fill="#5D3A4E"/>
+  <!-- Torso lying supine -->
+  <path d="M168 258 L286 260 C296 260, 302 268, 300 278 L168 278 Z" fill="#FBF5F2" stroke="#D9C3D5" stroke-width="1.5"/>
+  <!-- Resting arm -->
+  <path d="M196 266 L268 274" stroke="#F2CFC2" stroke-width="11" stroke-linecap="round"/>
+  <!-- Bent leg (resting) -->
+  <path d="M294 268 L354 206 L396 274" stroke="#9E4875" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="406" cy="276" rx="13" ry="6" fill="#F2CFC2"/>
+  <!-- Sliding leg with flexed ankle -->
+  <path d="M298 271 L478 272" stroke="#B6648E" stroke-width="17" stroke-linecap="round"/>
+  <path d="M482 272 L486 248" stroke="#F2CFC2" stroke-width="10" stroke-linecap="round"/>
+  <!-- Movement arrows -->
+  <path d="M430 232 L512 232" stroke="#9E4875" stroke-width="2.5" stroke-dasharray="5 5" stroke-linecap="round"/>
+  <path d="M504 226 L514 232 L504 238" stroke="#9E4875" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M438 226 L428 232 L438 238" stroke="#9E4875" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M474 220 C486 212, 498 216, 504 226" stroke="#C96B96" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <text x="320" y="62" text-anchor="middle" font-family="Georgia, serif" font-size="18" font-weight="700" fill="#2A162B">Supine Ankle Pumps &amp; Heel Slides</text>
+  <text x="320" y="86" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#7D607E">Flex ankle gently, then glide heel smoothly along the mat on exhale</text>
+</svg>
