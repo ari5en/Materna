@@ -6,6 +6,7 @@ import { useMaterna } from '@/lib/context/MaternaContext';
 import { MaternalMoodReflection } from '@/components/postpartum/MaternalMoodReflection';
 import { LotusIcon } from '@/components/shared/LotusIcon';
 import { ScrollReveal } from '@/components/shared/ScrollReveal';
+import { FeatureTutorial } from '@/components/shared/FeatureTutorial';
 
 export default function MoodPage() {
   const { moodLogs } = useMaterna();
@@ -180,12 +181,13 @@ export default function MoodPage() {
         {/* Left Column (7 cols): Main Check-in & 7-Day Trajectory */}
         <div className="lg:col-span-7 space-y-4 sm:space-y-6">
           {/* Main Check-In Tracker Card */}
-          <div className="stagger-item" style={{ '--stagger-index': 1 } as React.CSSProperties}>
+          <div id="tour-mood-checkin" className="stagger-item" style={{ '--stagger-index': 1 } as React.CSSProperties}>
             <MaternalMoodReflection />
           </div>
 
           {/* 7-Day Trend Visualizer */}
           <section
+            id="tour-mood-trajectory"
             className="stagger-item bg-white rounded-2xl sm:rounded-[32px] p-4 sm:p-6 border border-[#EFE3EE] shadow-[0_8px_30px_rgba(140,80,120,0.05)] space-y-3.5 sm:space-y-4"
             style={{ '--stagger-index': 2 } as React.CSSProperties}
           >
@@ -357,6 +359,7 @@ export default function MoodPage() {
 
           {/* Guided 1-Minute Reset Breathing */}
           <section
+            id="tour-mood-breathing"
             className="stagger-item bg-white rounded-2xl sm:rounded-[32px] p-4 sm:p-6 border border-[#EFE3EE] shadow-[0_8px_30px_rgba(140,80,120,0.05)] space-y-3 sm:space-y-4 text-center"
             style={{ '--stagger-index': 4 } as React.CSSProperties}
           >
@@ -402,6 +405,8 @@ export default function MoodPage() {
           </section>
         </div>
       </div>
+
+      <FeatureTutorial pageKey="mood" />
     </div>
   );
 }

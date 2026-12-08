@@ -34,6 +34,7 @@ import {
 import { LotusIcon } from '@/components/shared/LotusIcon';
 import { ScrollReveal } from '@/components/shared/ScrollReveal';
 import { ModalPortal } from '@/components/shared/ModalPortal';
+import { FeatureTutorial } from '@/components/shared/FeatureTutorial';
 
 export default function ProfilePage() {
   const router = useRouter();
@@ -290,6 +291,7 @@ export default function ProfilePage() {
         {/* Right Column (7 cols): Edit Profile Form & Data Export */}
         <div className="lg:col-span-7 space-y-4 sm:space-y-6">
           <section
+            id="tour-profile-form"
             className="stagger-item bg-white rounded-2xl sm:rounded-[32px] p-4 sm:p-8 border border-[#EFE3EE] shadow-[0_8px_30px_rgba(140,80,120,0.05)] space-y-4 sm:space-y-5"
             style={{ '--stagger-index': 3 } as React.CSSProperties}
           >
@@ -327,7 +329,7 @@ export default function ProfilePage() {
                 />
               </div>
 
-              <div>
+              <div className="min-w-0">
                 <label className="text-[11px] sm:text-xs font-bold text-[#5D415F] block mb-1">
                   Baby&apos;s Birth Date
                 </label>
@@ -340,7 +342,7 @@ export default function ProfilePage() {
                     setBirthDateDraft(e.target.value);
                     if (birthDateError) setBirthDateError(null);
                   }}
-                  className="w-full px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-xl sm:rounded-2xl bg-[#FAF5FA] border border-[#ECE0EB] text-xs text-[#2A162B] font-medium focus:outline-hidden focus:ring-1 focus:ring-[#9E4875]"
+                  className="block w-full min-w-0 max-w-full box-border appearance-none px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-xl sm:rounded-2xl bg-[#FAF5FA] border border-[#ECE0EB] text-xs text-[#2A162B] font-medium focus:outline-hidden focus:ring-1 focus:ring-[#9E4875]"
                   required
                 />
                 {birthDateError && (
@@ -372,6 +374,7 @@ export default function ProfilePage() {
 
           {/* Data Privacy, Export & Account Controls */}
           <section
+            id="tour-profile-export"
             className="stagger-item bg-white rounded-2xl sm:rounded-[32px] p-4 sm:p-8 border border-[#EFE3EE] shadow-[0_8px_30px_rgba(140,80,120,0.05)] space-y-3.5 sm:space-y-4"
             style={{ '--stagger-index': 4 } as React.CSSProperties}
           >
@@ -589,6 +592,8 @@ export default function ProfilePage() {
           </div>
         </ModalPortal>
       )}
+
+      <FeatureTutorial pageKey="profile" />
     </div>
   );
 }

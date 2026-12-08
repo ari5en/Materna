@@ -33,6 +33,16 @@
     --lavender-soft: #F1E9F6;
     --cream-bg: #F8F3F7;
   }
+
+  /* Prevent iOS Safari native date inputs from overflowing their containers */
+  input[type="date"] {
+    display: block;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+    -webkit-appearance: none;
+    appearance: none;
+  }
 }
 
 body {

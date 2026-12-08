@@ -263,7 +263,7 @@ function OnboardingForm({
                 />
               </div>
 
-              <div>
+              <div className="min-w-0">
                 <label className="text-xs font-bold text-[#5B3F5D] block mb-1">
                   Baby&apos;s Birth Date
                 </label>
@@ -276,7 +276,7 @@ function OnboardingForm({
                     setBirthDate(e.target.value);
                     if (errorMsg) setErrorMsg(null);
                   }}
-                  className="w-full px-4 py-3 rounded-2xl bg-[#FAF5FA] border border-[#ECE0EB] text-xs text-[#2A162B] font-medium focus:outline-hidden focus:ring-1 focus:ring-[#9E4875]"
+                  className="block w-full min-w-0 max-w-full box-border appearance-none px-4 py-3 rounded-2xl bg-[#FAF5FA] border border-[#ECE0EB] text-xs text-[#2A162B] font-medium focus:outline-hidden focus:ring-1 focus:ring-[#9E4875]"
                 />
                 <p className="text-[10px] text-[#8C728C] mt-1">
                   Used to calibrate wake-window predictions and maternal healing milestones.
