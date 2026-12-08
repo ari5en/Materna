@@ -29,38 +29,52 @@ Standard pregnancy applications frequently end at delivery, leaving new mothers 
 ## ✨ Key Capabilities
 
 ### 👶 1. 52-Week Infant Developmental Engine
-* **Dynamic 13-Stage Animated Baby Visuals**: Automatically adapts from **Newborn (`0month`)** through **12 Months (`12month`)** with stage-specific micro-animations (floating `z z Z` for newborns, kicking limbs at Month 2, and gentle head tilts as baby grows).
-* **52-Week Milestone Curriculum**: Week-by-week guidance calibrated to WHO & CDC/AAP benchmarks across motor, sensory, language, and social domains.
-* **WHO Growth Tracking**: Compare infant weight and length against World Health Organization percentiles with instant **Metric (`kg / cm`)** and **Imperial (`lbs / in`)** switching and history editing.
-* **1st Birthday Celebration**: Automatic confetti celebration modal when baby reaches 365 days, plus a replayable **`1 Year Old!`** badge.
+- **Dynamic 13-Stage Animated Baby Visuals**: Automatically adapts from **Newborn (`0month`)** through **12 Months (`12month`)** with stage-specific micro-animations (floating `z z Z` for newborns, kicking limbs at Month 2, and gentle head tilts as baby grows).
+- **52-Week Milestone Curriculum**: Week-by-week guidance calibrated to WHO & CDC/AAP benchmarks across motor, sensory, language, and social domains.
+- **WHO Growth Tracking**: Compare infant weight and length against World Health Organization percentiles with instant **Metric (`kg / cm`)** and **Imperial (`lbs / in`)** switching and history editing.
+- **1st Birthday Celebration**: Automatic confetti celebration modal when baby reaches 365 days, plus a replayable **`1 Year Old!`** badge.
 
 ### 😴 2. Adaptive Nap Predictor & Live Sleep Tracker
-* **Personalized Sweet-Spot Engine**: Scales across all 52 weeks (AASM/AAP & NSF baselines), blends **70% personal rolling wake-window average + 30% age baseline** once 3+ naps are logged, adjusts for morning vs. pre-bedtime windows, and shortens predictions after `< 35m` catnaps.
-* **Live Start-to-Wake Nap Tracker**: Tap *"Baby Went to Sleep"* to start live tracking and *"Baby Just Woke Up"* to automatically log exact elapsed minutes and reset the wake window.
-* **Forgotten-Timer Safeguard**: Automatically flags timers running `>= 5 hours` with quick-log presets (`30m`–`2h`), custom minute entry, and a one-tap **Discard Timer** option so multi-day timers never skew sleep stats.
+- **Personalized Sweet-Spot Engine**: Scales across all 52 weeks (AASM/AAP & NSF baselines), blends **70% personal rolling wake-window average + 30% age baseline** once 3+ naps are logged, adjusts for morning vs. pre-bedtime windows, and shortens predictions after `< 35m` catnaps.
+- **Live Start-to-Wake Nap Tracker**: Tap *"Baby Went to Sleep"* to start live tracking and *"Baby Just Woke Up"* to automatically log exact elapsed minutes and reset the wake window.
+- **Forgotten-Timer Safeguard**: Automatically flags timers running `>= 5 hours` with quick-log presets (`30m`–`2h`), custom minute entry, and a one-tap **Discard Timer** option so multi-day timers never skew sleep stats.
 
 ### 🍼 3. One-Tap Newborn Care Intelligence
-* **Quick-Log Summary**: One-tap logging for breast/bottle feeds, wet/dirty diapers, and sleep intervals with bottom-center toast confirmations.
-* **Live Relative Timestamps & Smart Alerts**: Age-aware feeding and nap reminders synchronized between the dashboard and top notification bell.
-* **Safe Activity History**: Full-screen portal timeline to edit or remove past entries with confirmation prompts before deletion.
+- **Quick-Log Summary**: One-tap logging for breast/bottle feeds, wet/dirty diapers, and sleep intervals with bottom-center toast confirmations.
+- **Live Relative Timestamps & Smart Alerts**: Age-aware feeding and nap reminders synchronized between the dashboard and top notification bell.
+- **Safe Activity History**: Full-screen portal timeline to edit or remove past entries with confirmation prompts before deletion.
 
 ### 🧘‍♀️ 4. Maternal Physical Recovery & Pelvic Health Hub
-* **4-Stage 52-Week Recovery Stepper**: Guided progression through Acute Healing (Weeks 1–3), Tissue Remodeling (Weeks 4–7), Core & Pelvic Reintegration (Weeks 8–16), and Functional Stamina (Weeks 17–52+).
-* **Pelvic Floor & Core Exercises**: Clinically aligned breathwork and gentle rehab check-offs with historical compliance tracking.
-* **Daily Hydration Monitor**: Visual daily glass tracker calibrated for lactating and recovering mothers.
+- **4-Stage 52-Week Recovery Stepper**: Guided progression through Acute Healing (Weeks 1–3), Tissue Remodeling (Weeks 4–7), Core & Pelvic Reintegration (Weeks 8–16), and Functional Stamina (Weeks 17–52+).
+- **Pelvic Floor & Core Exercises**: Clinically aligned breathwork and gentle rehab check-offs with historical compliance tracking.
+- **Daily Hydration Monitor**: Visual daily glass tracker calibrated for lactating and recovering mothers.
 
 ### 🤍 5. State of Mind & Emotional Analytics
-* **5-Point Serene Check-In**: Low-friction emotional check-ins (*Depleted, Fragile, Balanced, Grounded, Joyful*) using minimalist iconography and instant toast confirmation.
-* **Root-Cause Trigger Tagging**: Correlate mood shifts with sleep deprivation, feeding, physical healing, partner support, and quiet time.
-* **Weekly EMA Momentum & Box Breathing**: Recency-weighted weekly momentum heart, 7-day mood trajectory chart, and a guided 1-minute vagus nerve breathing reset.
+- **5-Point Serene Check-In**: Low-friction emotional check-ins (*Depleted, Fragile, Balanced, Grounded, Joyful*) using minimalist iconography and instant toast confirmation.
+- **Root-Cause Trigger Tagging**: Correlate mood shifts with sleep deprivation, feeding, physical healing, partner support, and quiet time.
+- **Weekly EMA Momentum & Box Breathing**: Recency-weighted weekly momentum heart, 7-day mood trajectory chart, and a guided 1-minute vagus nerve breathing reset.
 
 ### 🎧 6. Serenity Audio Sanctuary
-* **Curated Ambient Soundscapes**: Womb white noise, gentle streams, newborn sleep tones, acoustic piano, and peaceful rain synthesized via Web Audio API.
-* **Refined Gradient Player**: Play/pause, skip, volume/mute controls, and favorite track bookmarking.
+- **Curated Ambient Soundscapes**: Womb white noise, gentle streams, newborn sleep tones, acoustic piano, and peaceful rain synthesized via Web Audio API.
+- **Refined Gradient Player**: Play/pause, skip, volume/mute controls, and favorite track bookmarking.
 
 ### 🤖 7. Ask Materna AI Sanctuary Companion
-* **24/7 Empathetic Support**: Powered by Google Gemini 3.8 Flash with deterministic pre- and post-LLM clinical safety guardrails (crisis hotlines, urgent medical red flags, medication dosing limits, and AAP safe sleep).
-* **Server-Verified Context**: Loads mother/baby profile context server-side for the authenticated session to provide relevant, compassionate guidance.
+- **24/7 Empathetic Support**: Powered by Google Gemini 3.8 Flash with deterministic pre- and post-LLM clinical safety guardrails (crisis hotlines, urgent medical red flags, medication dosing limits, and AAP safe sleep).
+- **Server-Verified Context**: Loads mother/baby profile context server-side for the authenticated session to provide relevant, compassionate guidance.
+
+---
+
+## 🧩 Web System Features
+
+| Feature | What It Does | Code Paths |
+| :--- | :--- | :--- |
+| **Dashboard & Daily Rhythm** | Renders the main postpartum dashboard, shared layout navigation (`components/shared/Navbar.tsx`, `components/shared/BottomNav.tsx`), greeting header (`components/shared/HeroGreeting.tsx`), and central application state. | `app/(dashboard)/page.tsx`, `app/(dashboard)/layout.tsx`, `lib/context/MaternaContext.tsx` |
+| **Baby Quick-Log & Predictive Nap Scheduling** | Captures quick infant logs (feeding, diapers, sleep state) and calculates age-appropriate wake windows and next-nap estimates using recent sleep patterns and sleepy-cue guidance. | `components/postpartum/BabyQuickLogSummary.tsx`, `components/postpartum/NextNapPredictor.tsx`, `lib/napPredictor.ts` |
+| **Maternal Mood, Recovery & Serenity Audio** | Supports daily emotional check-ins, affirmations, 52-week maternal recovery and nourishment guidance (e.g., iron, hydration, folate, pelvic floor/lumbar stability), and calming audio playback. | `app/(dashboard)/mood/page.tsx`, `app/(dashboard)/recovery/page.tsx`, `components/postpartum/MaternalMoodReflection.tsx`, `components/postpartum/SerenityAudioPlayer.tsx`, `lib/data/maternalRecovery52.ts`, `lib/serenityAudio.ts` |
+| **52-Week Milestones & WHO Growth Tracking** | Maps weekly developmental leaps, stage imagery (`0month.png`–`12month.png`), unit conversions, and infant growth tracking against World Health Organization (WHO) standards. | `components/postpartum/NewbornGrowthMilestones.tsx`, `lib/data/babyMilestones52.ts`, `lib/units.ts`, `public/images/baby-stages/` |
+| **Context-Aware AI Assistant** | Exposes a Next.js API route (`/api/ai`) with request rate limiting and response/prompt guardrails, paired with a floating trigger and modal chat interface. | `app/api/ai/route.ts`, `components/shared/AiAssistantModal.tsx`, `components/shared/FloatingAiButton.tsx`, `lib/ai/guardrails.ts`, `lib/ai/rateLimit.ts` |
+| **Authentication, Onboarding & User Data APIs** | Manages sign-in, onboarding, password resets, auth callbacks, profile preferences, postpartum stage updates, user data export, and account deletion with confirmation (`components/shared/ConfirmDeleteModal.tsx`). | `app/(auth)/login/page.tsx`, `app/(auth)/onboarding/page.tsx`, `app/(auth)/reset-password/page.tsx`, `app/auth/callback/route.ts`, `app/(dashboard)/profile/page.tsx`, `app/api/user/stage/route.ts`, `app/api/user/export/route.ts`, `app/api/user/delete/route.ts`, `lib/supabase/client.ts`, `lib/supabase/server.ts`, `proxy.ts` |
+| **PostgreSQL Schema, Migrations & Seed Data** | Defines database tables, growth onboarding synchronization, active sleep timestamps, Row-Level Security (RLS) and trigger hardening, seed records, and TypeScript database types. | `supabase/migrations/01_postpartum_schema.sql`, `supabase/migrations/02_sync_growth_onboarding.sql`, `supabase/migrations/03_add_baby_sleeping_since.sql`, `supabase/migrations/04_security_rls_and_trigger_hardening.sql`, `supabase/seed.sql`, `types/database.ts`
 
 ---
 
@@ -137,6 +151,7 @@ Materna/
 │   ├── migrations/                     # Numbered PostgreSQL schema & RLS migrations
 │   └── seed.sql                        # Default development seed data
 └── types/database.ts                   # TypeScript database types
+
 ```
 
 ---
@@ -144,6 +159,7 @@ Materna/
 ## 🚀 Getting Started
 
 ### 1. Prerequisites
+
 * [Node.js](https://nodejs.org/) (v20.x or higher)
 * [npm](https://www.npmjs.com/) or [pnpm](https://pnpm.io/)
 * A [Supabase](https://supabase.com/) project
@@ -153,11 +169,12 @@ Materna/
 
 ```bash
 # Clone the repository
-git clone https://github.com/ari5en/Materna.git
+git clone [https://github.com/ari5en/Materna.git](https://github.com/ari5en/Materna.git)
 cd Materna
 
 # Install dependencies
 npm install
+
 ```
 
 ### 3. Environment Configuration
@@ -166,17 +183,19 @@ Copy `.env.example` to `.env.local` and configure your keys:
 
 ```env
 # Supabase Configuration
-NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
+NEXT_PUBLIC_SUPABASE_URL=[https://your-project.supabase.co](https://your-project.supabase.co)
 NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
 
 # Server-only Google Gemini AI Companion (never prefix with NEXT_PUBLIC_)
 GEMINI_API_KEY=your-gemini-api-key
 GEMINI_MODEL=gemini-3.8-flash
+
 ```
 
 ### 4. Database Setup (Supabase)
 
 Execute the migrations in order in your Supabase SQL Editor:
+
 1. `supabase/migrations/01_postpartum_schema.sql`
 2. `supabase/migrations/02_sync_growth_onboarding.sql`
 3. `supabase/migrations/03_add_baby_sleeping_since.sql`
@@ -188,6 +207,7 @@ Execute the migrations in order in your Supabase SQL Editor:
 
 ```bash
 npm run dev
+
 ```
 
 Open [http://localhost:3000](http://localhost:3000) in your browser.
@@ -202,6 +222,7 @@ npm run build
 
 # Start the production server
 npm run start
+
 ```
 
 ---
@@ -220,12 +241,18 @@ Postpartum health and infant logs are deeply sensitive. Materna enforces defense
 
 ## 📚 Documentation
 
-* [Clinical References & Bibliography](docs/reference.md) — WHO, CDC/AAP, AASM, and National Sleep Foundation sources
-* [Adaptive Nap Predictor Spec](docs/adaptive-nap-predictor.md) — 5-step prediction formula & calibration rules
-* [Color Palette & Design Tokens](docs/color-palette.md) — Complete hex, gradient, typography, and elevation tokens
+* [Clinical References & Bibliography](https://www.google.com/search?q=docs/reference.md) — WHO, CDC/AAP, AASM, and National Sleep Foundation sources
+* [Adaptive Nap Predictor Spec](https://www.google.com/search?q=docs/adaptive-nap-predictor.md) — 5-step prediction formula & calibration rules
+* [Color Palette & Design Tokens](https://www.google.com/search?q=docs/color-palette.md) — Complete hex, gradient, typography, and elevation tokens
 
 ---
 
 ## 📄 License
 
-This project is licensed under the [MIT License](LICENSE).
+This project is licensed under the [MIT License](https://www.google.com/search?q=LICENSE).
+
+---
+
+<p align="center"> <b> Bay · Casanova · Larga </b> </p>
+
+
