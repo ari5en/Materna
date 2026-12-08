@@ -2,6 +2,8 @@ export interface MovementGuide {
   image: string;
   steps: string[];
   tip: string;
+  whoAlignment: string;
+  safetyNote: string;
 }
 
 export interface MealRecipe {
@@ -9,7 +11,14 @@ export interface MealRecipe {
   servings: string;
   ingredients: string[];
   steps: string[];
+  whoAlignment?: string;
 }
+
+const WHO_SAFETY_EARLY =
+  'Move gently at your own pace—resting on low-energy days is part of healing. Per WHO 2020/2022, if you had a C-section or birth complications, check with your provider first. Stop and reach out to your care team if you notice pain, dizziness, pelvic heaviness, or bright-red bleeding.';
+
+const WHO_SAFETY_PROGRESSIVE =
+  'Listen to your body and build up gradually—nurse or pump beforehand for comfort and keep water nearby. Per WHO 2020, progress gently toward 150 min/week of moderate activity plus daily pelvic floor care. Stop and check with your provider if you feel pain, leakage, pelvic pressure, or bleeding.';
 
 export const MOVEMENT_GUIDES: Record<string, MovementGuide> = {
   // Stage 1 (Weeks 1-3)
@@ -22,6 +31,8 @@ export const MOVEMENT_GUIDES: Record<string, MovementGuide> = {
       'Exhale softly through pursed lips for 6 seconds, letting your ribs knit gently back inward without clenching.',
     ],
     tip: 'Keep your shoulders and jaw relaxed; avoid pushing your belly downward.',
+    whoAlignment: 'WHO 2020 & 2022 Postnatal Care · Gentle early mobilization & breath-coordinated pelvic floor prep',
+    safetyNote: WHO_SAFETY_EARLY,
   },
   's1-ex-2': {
     image: '/images/recovery/s1-ex-2.jpg',
@@ -32,6 +43,8 @@ export const MOVEMENT_GUIDES: Record<string, MovementGuide> = {
       'Pause for 2 seconds in full relaxation, then exhale effortlessly without squeezing or pulling upward.',
     ],
     tip: 'Ideal during the first 3 weeks to ease pelvic tension and perineal soreness.',
+    whoAlignment: 'WHO 2020 Physical Activity Guidelines · Daily pelvic floor awareness & down-regulation',
+    safetyNote: WHO_SAFETY_EARLY,
   },
   's1-ex-3': {
     image: '/images/recovery/s1-ex-3.svg',
@@ -42,6 +55,8 @@ export const MOVEMENT_GUIDES: Record<string, MovementGuide> = {
       'Inhale as you glide the heel back to center, then switch legs.',
     ],
     tip: 'Move smoothly within a pain-free range to boost circulation and reduce swelling.',
+    whoAlignment: 'WHO 2020 & 2022 Postnatal Care · Light-intensity movement replacing prolonged sedentary time',
+    safetyNote: WHO_SAFETY_EARLY,
   },
   's1-ex-4': {
     image: '/images/recovery/s1-ex-4.jpg',
@@ -52,6 +67,8 @@ export const MOVEMENT_GUIDES: Record<string, MovementGuide> = {
       'Pause on any tight spot for 2 slow breaths before reversing direction.',
     ],
     tip: 'Avoid rolling your head backward; stick to slow front half-circles.',
+    whoAlignment: 'WHO 2020 Physical Activity Guidelines · Gentle postpartum stretching & mobility',
+    safetyNote: WHO_SAFETY_EARLY,
   },
 
   // Stage 2 (Weeks 4-7)
@@ -64,6 +81,8 @@ export const MOVEMENT_GUIDES: Record<string, MovementGuide> = {
       'Hold the light tension for 3 seconds while breathing, then completely release on your next inhale.',
     ],
     tip: 'Watch your midline—if you see doming or coning, reduce the intensity by half.',
+    whoAlignment: 'WHO 2020 Physical Activity Guidelines · Gradual core muscle-strengthening foundation',
+    safetyNote: WHO_SAFETY_EARLY,
   },
   's2-ex-2': {
     image: '/images/recovery/s2-ex-2.jpg',
@@ -74,6 +93,8 @@ export const MOVEMENT_GUIDES: Record<string, MovementGuide> = {
       'Inhale to fully release and rest for at least 5 seconds before the next lift.',
     ],
     tip: 'The full relaxation phase is just as important as the lift—never hold your breath.',
+    whoAlignment: 'WHO 2020 Physical Activity Guidelines · Daily Pelvic Floor Muscle Training (PFMT) to prevent urinary incontinence',
+    safetyNote: WHO_SAFETY_EARLY,
   },
   's2-ex-3': {
     image: '/images/recovery/s2-ex-3.svg',
@@ -84,6 +105,8 @@ export const MOVEMENT_GUIDES: Record<string, MovementGuide> = {
       'Lower with control on an inhale, complete all reps, then switch sides.',
     ],
     tip: 'Imagine your back is resting against a wall so only your hip joint rotates.',
+    whoAlignment: 'WHO 2020 Physical Activity Guidelines · Low-impact major muscle-group strengthening',
+    safetyNote: WHO_SAFETY_EARLY,
   },
   's2-ex-4': {
     image: '/images/recovery/s2-ex-4.jpg',
@@ -94,6 +117,8 @@ export const MOVEMENT_GUIDES: Record<string, MovementGuide> = {
       'Flow smoothly between positions for 8 unhurried breath cycles.',
     ],
     tip: 'Focus the motion in your upper and mid-back to undo nursing slouch.',
+    whoAlignment: 'WHO 2020 Physical Activity Guidelines · Gentle spinal mobility & stretching',
+    safetyNote: WHO_SAFETY_EARLY,
   },
 
   // Stage 3 (Weeks 8-16)
@@ -106,6 +131,8 @@ export const MOVEMENT_GUIDES: Record<string, MovementGuide> = {
       'Pause for 2 seconds at the top without flaring your ribs, then lower slowly on an inhale.',
     ],
     tip: 'Drive through your heels and squeeze your glutes rather than overarching your lower back.',
+    whoAlignment: 'WHO 2020 Physical Activity Guidelines · Muscle-strengthening + daily PFMT integration',
+    safetyNote: WHO_SAFETY_PROGRESSIVE,
   },
   's3-ex-2': {
     image: '/images/recovery/s3-ex-2.svg',
@@ -116,6 +143,8 @@ export const MOVEMENT_GUIDES: Record<string, MovementGuide> = {
       'Hold for 2 seconds, return smoothly to tabletop on an inhale, and alternate sides.',
     ],
     tip: 'Imagine balancing a warm mug of tea on your lower back so your pelvis stays level.',
+    whoAlignment: 'WHO 2020 Physical Activity Guidelines · Progressive core & major muscle-group strengthening',
+    safetyNote: WHO_SAFETY_PROGRESSIVE,
   },
   's3-ex-3': {
     image: '/images/recovery/s3-ex-3.jpg',
@@ -126,6 +155,8 @@ export const MOVEMENT_GUIDES: Record<string, MovementGuide> = {
       'Reset your breath at the top before beginning the next controlled rep.',
     ],
     tip: 'Exhale on the exertion (standing up) to protect your pelvic floor during lifting.',
+    whoAlignment: 'WHO 2020 Physical Activity Guidelines · Functional lower-body muscle strengthening',
+    safetyNote: WHO_SAFETY_PROGRESSIVE,
   },
   's3-ex-4': {
     image: '/images/recovery/s3-ex-4.svg',
@@ -136,6 +167,8 @@ export const MOVEMENT_GUIDES: Record<string, MovementGuide> = {
       'Hold for 45 seconds with slow nasal breaths, then switch sides.',
     ],
     tip: 'A subtle pelvic tuck deepens the hip flexor stretch without straining the lumbar spine.',
+    whoAlignment: 'WHO 2020 Physical Activity Guidelines · Postpartum flexibility & gentle stretching',
+    safetyNote: WHO_SAFETY_PROGRESSIVE,
   },
 
   // Stage 4 (Weeks 17-52+)
@@ -148,6 +181,8 @@ export const MOVEMENT_GUIDES: Record<string, MovementGuide> = {
       'Set the weight down with a hip hinge, switch hands, and repeat on the opposite side.',
     ],
     tip: 'Keep both shoulders completely even to build anti-lateral spine stability for baby carrying.',
+    whoAlignment: 'WHO 2020 Physical Activity Guidelines · Moderate aerobic walking + functional muscle strengthening',
+    safetyNote: WHO_SAFETY_PROGRESSIVE,
   },
   's4-ex-2': {
     image: '/images/recovery/s4-ex-2.jpg',
@@ -158,6 +193,8 @@ export const MOVEMENT_GUIDES: Record<string, MovementGuide> = {
       'Exhale, drive through your standing heel, and squeeze your glute to return upright.',
     ],
     tip: 'Move slowly and keep your pelvis square—think of your torso and back leg as one straight seesaw.',
+    whoAlignment: 'WHO 2020 Physical Activity Guidelines · Progressive balance & major muscle-group strengthening',
+    safetyNote: WHO_SAFETY_PROGRESSIVE,
   },
   's4-ex-3': {
     image: '/images/recovery/s4-ex-3.jpg',
@@ -168,6 +205,8 @@ export const MOVEMENT_GUIDES: Record<string, MovementGuide> = {
       'Pause for 1 second, then inhale as you return your arms forward with control.',
     ],
     tip: 'Keep your shoulders down away from your ears and avoid flaring your lower ribs forward.',
+    whoAlignment: 'WHO 2020 Physical Activity Guidelines · Upper-body muscle-strengthening activity',
+    safetyNote: WHO_SAFETY_PROGRESSIVE,
   },
   's4-ex-4': {
     image: '/images/recovery/s4-ex-4.svg',
@@ -178,6 +217,8 @@ export const MOVEMENT_GUIDES: Record<string, MovementGuide> = {
       'Take 5 slow, deep breaths into your left ribcage, then walk your hands through center to the left side.',
     ],
     tip: 'Keep both hips grounded back toward your heels to deepen the side-waist release.',
+    whoAlignment: 'WHO 2020 Physical Activity Guidelines · Restorative stretching & recovery mobility',
+    safetyNote: WHO_SAFETY_PROGRESSIVE,
   },
 };
 
@@ -191,7 +232,7 @@ export const MEAL_RECIPES: Record<string, MealRecipe> = {
       '2 cups low-sodium chicken or bone broth',
       '4 thin slices fresh ginger + 1 clove garlic, smashed',
       '1/2 cup cooked white or jasmine rice',
-      'Handful of baby spinach & pinch of sea salt',
+      'Handful of baby spinach & light pinch of iodized salt',
     ],
     steps: [
       'Bring broth, sliced ginger, and garlic to a gentle simmer in a small saucepan for 8 minutes.',
@@ -218,14 +259,14 @@ export const MEAL_RECIPES: Record<string, MealRecipe> = {
     prepTime: '8 mins',
     servings: '1 serving',
     ingredients: [
-      '2 large eggs + 1 tbsp milk or water',
+      '2 large eggs + 1 tbsp pasteurized milk or water',
       '1 tsp butter or olive oil',
       '1–2 slices whole-wheat toast',
-      'Pinch of sea salt and mild herbs (chives or parsley)',
+      'Light pinch of iodized salt and mild herbs (chives or parsley)',
     ],
     steps: [
-      'Whisk eggs, milk, and a pinch of salt gently in a bowl.',
-      'Melt butter in a nonstick skillet over low heat, pour in eggs, and stir slowly with a spatula until soft curds form (2–3 minutes).',
+      'Whisk eggs, milk, and a light pinch of iodized salt gently in a bowl.',
+      'Melt butter in a nonstick skillet over medium-low heat, pour in eggs, and stir slowly until eggs are tender yet completely cooked through with no runny liquid (≥70°C).',
       'Spoon warm eggs onto toasted whole-wheat bread and garnish with herbs.',
     ],
   },
@@ -286,7 +327,7 @@ export const MEAL_RECIPES: Record<string, MealRecipe> = {
     steps: [
       'Simmer broth with diced carrots and zucchini for 6 minutes until soft.',
       'Add noodles and turkey, cooking 6–8 minutes until noodles are tender.',
-      'Season gently with sea salt and enjoy warm.',
+      'Season gently with a light pinch of iodized salt and enjoy warm.',
     ],
   },
 
@@ -337,13 +378,13 @@ export const MEAL_RECIPES: Record<string, MealRecipe> = {
     prepTime: '2 mins',
     servings: '1 serving',
     ingredients: [
-      '1/2 cup low-fat or full-fat cottage cheese',
-      '1/2 cup diced ripe peach (or canned peaches in juice, drained)',
-      'Optional: drizzle of honey',
+      '1/2 cup pasteurized cottage cheese',
+      '1/2 cup diced ripe peach (or canned peaches in 100% juice, drained)',
+      'Optional: light pinch of cinnamon',
     ],
     steps: [
-      'Scoop cottage cheese into a small bowl.',
-      'Top with diced soft peaches and an optional light drizzle of honey.',
+      'Scoop pasteurized cottage cheese into a small bowl.',
+      'Top with diced soft peaches and an optional pinch of cinnamon.',
       'Enjoy right away with zero cooking.',
     ],
   },
@@ -377,13 +418,13 @@ export const MEAL_RECIPES: Record<string, MealRecipe> = {
     prepTime: '2 mins',
     servings: '1 serving',
     ingredients: [
-      '3/4 cup plain yogurt',
-      '1/2 cup rinsed ripe berries (strawberries, raspberries, or blueberries)',
-      'Optional: 1 tsp honey or maple syrup',
+      '3/4 cup plain pasteurized yogurt (no added sugar)',
+      '1/2 cup thoroughly washed ripe berries (strawberries, raspberries, or blueberries)',
+      'Optional: pinch of cinnamon',
     ],
     steps: [
-      'Spoon plain yogurt into a bowl.',
-      'Top with soft berries (lightly mash with a fork if preferred) and drizzle with honey.',
+      'Spoon plain pasteurized yogurt into a bowl.',
+      'Top with washed soft berries (lightly mash with a fork if preferred) and a pinch of cinnamon.',
     ],
   },
 
@@ -687,13 +728,13 @@ export const MEAL_RECIPES: Record<string, MealRecipe> = {
     prepTime: '2 mins',
     servings: '1 serving',
     ingredients: [
-      '3/4 cup plain Greek yogurt',
-      '1/2 cup fresh blueberries',
-      'Optional: 1 tsp honey or chopped nuts',
+      '3/4 cup plain pasteurized Greek yogurt',
+      '1/2 cup washed fresh blueberries',
+      'Optional: 1 tbsp chopped walnuts or pinch of cinnamon',
     ],
     steps: [
       'Spoon Greek yogurt into a bowl.',
-      'Top with rinsed blueberries and an optional drizzle of honey.',
+      'Top with washed blueberries and optional chopped walnuts or cinnamon.',
     ],
   },
   'Plain Yogurt with Chia Seeds & Fruit': {
@@ -714,11 +755,11 @@ export const MEAL_RECIPES: Record<string, MealRecipe> = {
     servings: '1 serving',
     ingredients: [
       '1 cup frozen edamame in pods',
-      'Pinch of flaky sea salt',
+      'Light pinch of iodized salt',
     ],
     steps: [
-      'Boil or microwave edamame pods for 3–4 minutes until tender and bright green.',
-      'Drain well, toss with a pinch of sea salt, and pop beans from pods to eat.',
+      'Boil or microwave edamame pods for 3–4 minutes until tender and piping hot.',
+      'Drain well, toss with a light pinch of iodized salt, and pop beans from pods to eat.',
     ],
   },
   'Hummus with Carrot Sticks & Pita': {
@@ -802,7 +843,7 @@ export const MEAL_RECIPES: Record<string, MealRecipe> = {
     ],
   },
   'Soft-Boiled Eggs with Rice & Steamed Greens': {
-    prepTime: '10 mins',
+    prepTime: '12 mins',
     servings: '1 serving',
     ingredients: [
       '2 large eggs',
@@ -811,9 +852,9 @@ export const MEAL_RECIPES: Record<string, MealRecipe> = {
       '1 tsp sesame oil + 1 tsp low-sodium soy sauce',
     ],
     steps: [
-      'Gently lower eggs into boiling water and simmer 6.5 minutes for jammy yolks; transfer to cool water for 1 minute, then peel.',
-      'Steam greens for 3 minutes until bright and tender.',
-      'Assemble warm rice, greens, and halved eggs in a bowl and drizzle with sesame oil and soy sauce.',
+      'Gently lower eggs into boiling water and simmer 9–10 minutes until whites and yolks are fully set (≥70°C per WHO food safety guidance); cool 1 minute in clean water, then peel.',
+      'Steam washed greens for 3 minutes until bright and tender.',
+      'Assemble warm rice, greens, and halved eggs in a bowl and drizzle with sesame oil and low-sodium soy sauce.',
     ],
   },
   'Chicken & Vegetable Rice Bowl': {
@@ -965,3 +1006,40 @@ export const MEAL_RECIPES: Record<string, MealRecipe> = {
     ],
   },
 };
+
+/**
+ * Returns a tailored WHO-aligned nutrition & food-safety standard note for a meal or snack.
+ * References WHO 2022 Postnatal Care, WHO Healthy Diet (<5g iodized salt/day, low free sugars),
+ * and WHO Five Keys to Safer Food (thorough cooking >=70C, clean washing, pasteurized dairy).
+ */
+export function getMealWhoStandardNote(mealName: string): string {
+  const lower = mealName.toLowerCase();
+  if (lower.includes('egg') || lower.includes('omelet')) {
+    return 'Gentle & WHO-Safe: Cook eggs until whites and yolks are fully set (≥70°C) and season lightly with iodized salt (<5 g/day total) to support lactation and recovery.';
+  }
+  if (
+    lower.includes('chicken') ||
+    lower.includes('beef') ||
+    lower.includes('turkey') ||
+    lower.includes('salmon') ||
+    lower.includes('trout') ||
+    lower.includes('fish') ||
+    lower.includes('cod') ||
+    lower.includes('tilapia') ||
+    lower.includes('tuna') ||
+    lower.includes('sardine')
+  ) {
+    return 'Gentle & WHO-Safe: Cook meat, poultry, and low-mercury fish thoroughly (≥70°C). Pairing iron-rich meals with vitamin C—and enjoying tea or coffee between meals—helps your body absorb more iron.';
+  }
+  if (
+    lower.includes('yogurt') ||
+    lower.includes('milk') ||
+    lower.includes('kefir') ||
+    lower.includes('cheese') ||
+    lower.includes('ricotta')
+  ) {
+    return 'Gentle & WHO-Safe: Choose pasteurized dairy with little or no added sugar, wash fresh fruit well, and sip water alongside your snack while feeding or resting.';
+  }
+  return 'Gentle & WHO-Safe: Simple, nourishing whole foods with minimal added sugar, light iodized salt (<5 g/day), and well-washed produce—even small bites count on busy days.';
+}
+
