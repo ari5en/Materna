@@ -262,15 +262,15 @@ export default function RecoveryPage() {
             className="stagger-item bg-white rounded-2xl sm:rounded-[32px] p-4 sm:p-6 border border-[#EFE3EE] shadow-[0_8px_30px_rgba(140,80,120,0.05)] space-y-3.5 sm:space-y-4"
             style={{ '--stagger-index': 2 } as React.CSSProperties}
           >
-            <div className="flex items-center justify-between">
-              <div>
+            <div className="flex items-start justify-between gap-3">
+              <div className="min-w-0">
                 <h2 className="font-serif text-base sm:text-lg font-bold text-[#2A162B] flex items-center gap-2">
-                  <HeartPulse className="w-4 h-4 sm:w-5 sm:h-5 text-[#9E4875]" />
+                  <HeartPulse className="w-4 h-4 sm:w-5 sm:h-5 text-[#9E4875] shrink-0" />
                   <span>Gentle Daily Movement</span>
                 </h2>
-                <p className="text-[10px] sm:text-[11px] text-[#866D87]">{currentPhase.pelvicFloorStage} • Synced to daily log</p>
+                <p className="text-[10px] sm:text-[11px] text-[#866D87] mt-0.5">{currentPhase.pelvicFloorStage} • Synced to daily log</p>
               </div>
-              <span className="text-[9px] sm:text-[10px] font-bold bg-[#FAF4F9] border border-[#EBD6E8] text-[#9E4875] px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full">
+              <span className="shrink-0 whitespace-nowrap tabular-nums text-[10px] sm:text-[11px] font-bold bg-[#FAF4F9] border border-[#EBD6E8] text-[#9E4875] px-2.5 sm:px-3 py-1 rounded-full">
                 {completedExercises.length} of {exercises.length} Done
               </span>
             </div>
