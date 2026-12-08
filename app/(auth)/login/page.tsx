@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect, Suspense } from 'react';
+import React, { useState, useEffect, useRef, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import {
   ArrowRight,
@@ -22,6 +22,28 @@ type AuthMode = 'signin' | 'signup' | 'forgot';
 
 const GENERIC_RESET_SUCCESS =
   'If an account exists for that email, we have sent a password reset link. Please check your inbox.';
+
+const SIGNUP_COOLDOWN_SECONDS = 60;
+const SIGNUP_RATE_LIMIT_MSG =
+  'Too many verification requests. Please wait a few minutes before trying again or check your spam folder.';
+
+function isSignupRateLimitError(
+  error: { status?: number; code?: string; message?: string } | null | undefined
+): boolean {
+  if (!error) return false;
+  if (error.status === 429 || error.code === 'over_email_send_rate_limit') return true;
+  const msg = (error.message || '').toLowerCase();
+  return (
+    msg.includes('over_email_send_rate_limit') ||
+    msg.includes('rate limit') ||
+    msg.includes('too many requests')
+  );
+}
+
+function getSignupRedirectUrl(): string {
+  const origin = window.location.origin.replace(/\/+$/, '');
+  return `${origin}/auth/callback`;
+}
 
 function isRateLimitError(error: { status?: number; message?: string } | null | undefined): boolean {
   if (!error) return false;
@@ -66,11 +88,14 @@ function LoginFormContent() {
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const isSubmittingRef = useRef(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
   const [queryBannerDismissed, setQueryBannerDismissed] = useState(false);
   const [failedAttempts, setFailedAttempts] = useState(0);
   const [cooldownRemaining, setCooldownRemaining] = useState(0);
+  const [signupCooldown, setSignupCooldown] = useState(0);
 
   const queryErrorMsg =
     !queryBannerDismissed && searchParams.get('error') === 'auth_callback_failed'
@@ -108,6 +133,15 @@ function LoginFormContent() {
     }, 1000);
     return () => clearInterval(interval);
   }, [cooldownRemaining]);
+
+  // Countdown timer for sign-up verification email cooldown
+  useEffect(() => {
+    if (signupCooldown <= 0) return;
+    const interval = setInterval(() => {
+      setSignupCooldown((prev) => (prev <= 1 ? 0 : prev - 1));
+    }, 1000);
+    return () => clearInterval(interval);
+  }, [signupCooldown]);
 
   const switchMode = (nextMode: AuthMode) => {
     setAuthMode(nextMode);
@@ -155,7 +189,11 @@ function LoginFormContent() {
 
   const handleAuthSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (cooldownRemaining > 0) return;
+    if (authMode === 'signup') {
+      if (isSubmittingRef.current || isSubmitting || signupCooldown > 0) return;
+    } else if (cooldownRemaining > 0) {
+      return;
+    }
 
     setErrorMsg(null);
     setSuccessMsg(null);
@@ -205,35 +243,48 @@ function LoginFormContent() {
         window.location.assign('/');
         return;
       } else if (authMode === 'signup') {
-        const { data, error } = await supabase.auth.signUp({
-          email: normalizedEmail,
-          password,
-          options: {
-            data: {
-              full_name: fullName.trim() || 'Mama',
+        isSubmittingRef.current = true;
+        setIsSubmitting(true);
+        try {
+          const { data, error } = await supabase.auth.signUp({
+            email: normalizedEmail,
+            password,
+            options: {
+              data: {
+                full_name: fullName.trim() || 'Mama',
+              },
+              emailRedirectTo: getSignupRedirectUrl(),
             },
-            emailRedirectTo: `${window.location.origin}/auth/callback?next=/onboarding`,
-          },
-        });
-
-        if (error) {
-          setErrorMsg(getSafeAuthError('signup', error));
-          setIsLoading(false);
-          return;
-        }
-
-        if (data.session) {
-          await updateProfile({
-            id: data.user?.id,
-            full_name: fullName.trim() || 'Mama',
           });
-          window.location.assign('/onboarding');
-          return;
-        } else {
-          setSuccessMsg(
-            'Account created! Please check your email inbox to confirm your address before signing in.'
-          );
-          setIsLoading(false);
+
+          if (error) {
+            if (isSignupRateLimitError(error)) {
+              setErrorMsg(SIGNUP_RATE_LIMIT_MSG);
+              setSignupCooldown(SIGNUP_COOLDOWN_SECONDS);
+            } else {
+              setErrorMsg(getSafeAuthError('signup', error));
+            }
+            setIsLoading(false);
+            return;
+          }
+
+          if (data.session) {
+            await updateProfile({
+              id: data.user?.id,
+              full_name: fullName.trim() || 'Mama',
+            });
+            window.location.assign('/onboarding');
+            return;
+          } else {
+            setSignupCooldown(SIGNUP_COOLDOWN_SECONDS);
+            setSuccessMsg(
+              'Account created! Please check your email inbox (and spam folder) to confirm your address before signing in.'
+            );
+            setIsLoading(false);
+          }
+        } finally {
+          isSubmittingRef.current = false;
+          setIsSubmitting(false);
         }
       } else if (authMode === 'forgot') {
         const { error } = await supabase.auth.resetPasswordForEmail(normalizedEmail, {
@@ -420,18 +471,26 @@ function LoginFormContent() {
 
           <button
             type="submit"
-            disabled={isLoading || cooldownRemaining > 0}
+            disabled={
+              authMode === 'signup'
+                ? isLoading || isSubmitting || signupCooldown > 0
+                : isLoading || cooldownRemaining > 0
+            }
             className="w-full py-3.5 px-4 rounded-full bg-[#9E4875] hover:bg-[#8B3B64] text-white font-bold text-xs flex items-center justify-center gap-2 shadow-md transition-all active:scale-95 cursor-pointer disabled:opacity-75 disabled:cursor-not-allowed"
           >
             <span>
-              {cooldownRemaining > 0
+              {authMode === 'signup'
+                ? signupCooldown > 0
+                  ? `Wait ${signupCooldown}s before retrying`
+                  : isSubmitting || isLoading
+                  ? 'Creating Account...'
+                  : 'Create Account & Personalize'
+                : cooldownRemaining > 0
                 ? `Try again in ${cooldownRemaining}s`
                 : isLoading
                 ? 'Connecting...'
                 : authMode === 'signin'
                 ? 'Sign In'
-                : authMode === 'signup'
-                ? 'Create Account & Personalize'
                 : 'Send Reset Link'}
             </span>
             <ArrowRight className="w-4 h-4" />
