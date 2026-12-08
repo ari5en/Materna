@@ -66,6 +66,14 @@ export default function RecoveryPage() {
     el: HTMLElement,
     pinned = false
   ) => {
+    // Ignore synthetic hover events fired on touch taps (mobile) unless explicitly pinned
+    if (
+      !pinned &&
+      typeof window !== 'undefined' &&
+      !window.matchMedia('(hover: hover) and (pointer: fine)').matches
+    ) {
+      return;
+    }
     clearHoverCloseTimer();
     setHoverCard({ payload, rect: el.getBoundingClientRect(), pinned });
   };
